@@ -1,0 +1,24 @@
+[data-scene="hermes-bio"] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; row-gap: 12px; }
+[data-scene="hermes-bio"] .ask { font-size: 26px; line-height: 1.2; font-weight: 520; letter-spacing: -.02em; text-wrap: balance; }
+[data-scene="hermes-bio"] .viewer { position: relative; min-height: 0; overflow: hidden; }
+[data-scene="hermes-bio"] canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+[data-scene="hermes-bio"] .read { position: absolute; left: 20px; top: 16px; font-size: 20px; line-height: 1.35; }
+[data-scene="hermes-bio"] .read b { font-weight: 620; }
+[data-scene="hermes-bio"] .read p { transition: opacity .4s, transform .5s var(--move); }
+[data-scene="hermes-bio"] .fits b { color: var(--accent); }
+[data-scene="hermes-bio"] .also { font-size: 15px; line-height: 1.4; margin-top: 6px; max-width: 7em; color: var(--soft); }
+[data-scene="hermes-bio"] .mark { position: absolute; left: 20px; bottom: 14px; }
+
+[data-scene="hermes-bio"][data-step="0"] .protein,
+[data-scene="hermes-bio"]:not([data-step="2"]) :is(.fits, .also) { opacity: 0; transform: translateY(8px); }
+
+@container (max-width: 600px) {
+  [data-scene="hermes-bio"] .ask { font-size: 23px; }
+}
+@container (max-width: 480px) {
+  [data-scene="hermes-bio"] { row-gap: 8px; }
+  [data-scene="hermes-bio"] .ask { font-size: 19px; }
+  [data-scene="hermes-bio"] .read { left: 14px; right: 14px; top: 10px; display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 18px; }
+  [data-scene="hermes-bio"] .also { flex-basis: 100%; max-width: none; margin-top: 0; }
+  [data-scene="hermes-bio"] .mark { left: 14px; bottom: 8px; }
+}

@@ -1,13 +1,14 @@
 # priyank.is-a.dev
 
-Personal site of Priyank Patel, AI Engineer and Forward Deployed Engineer.
-
-One static page. The hero is a live graph of things I've built (squares) and what they're built with (circles): hover a node to trace its connections, click a square to jump to its section. Below it, plain text sections for Work, Open source, Projects and Contact. ⌘K (or `/`) opens a command menu. Light and dark themes follow the system, with a manual toggle.
+My personal site: one page, one screen per project, each with its own drawing.
 
 ## Structure
 
-- `index.html` is the whole site: markup, styles (palette as custom properties at the top of the `<style>` block) and the graph script.
-- `public/` holds the CNAME, icons and social image; Vite copies it into `dist/`.
+- `src/content.ts` holds the words, `src/render.ts` turns them into the page at build time.
+- `src/scenes/` has one drawing per project.
+- `src/field/` draws the moving light behind the page, with WebGL2. The page works without it.
+- `src/main.ts` runs scrolling, the menu, and Back and Forward.
+- `public/` holds the CNAME, icons and social image.
 
 ## Develop
 
@@ -16,4 +17,4 @@ npm install
 npm run dev
 ```
 
-`npm run build` writes the site to `dist/`. Pushing to `main` deploys it to GitHub Pages through `.github/workflows/deploy-pages.yml`.
+`npm run build` writes the site to `dist/`. Pushing to `main` deploys it to GitHub Pages.

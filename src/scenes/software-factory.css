@@ -1,0 +1,136 @@
+[data-scene="software-factory"] .f-all { --in: 146px; --gap: 22px; --foot: 38px; --bar: 46px; --axis: 28px; --who: 62px; --lane: 52px; --t0: 9; --hours: 8; --edge-line: color-mix(in srgb, var(--light) 34%, transparent); position: absolute; inset: 0; }
+[data-scene="software-factory"] b { font-weight: 660; }
+[data-scene="software-factory"] p { margin: 0; max-width: none; }
+[data-scene="software-factory"] .f-short { display: none; }
+
+/* What came in: four different things. Their small print is texture, the key line is not. */
+[data-scene="software-factory"] .f-inputs { position: absolute; inset: 0 0 auto; height: var(--in); display: grid; grid-template-columns: 1fr 1.35fr 1.2fr 1fr; gap: 10px; }
+[data-scene="software-factory"] .f-in { position: relative; z-index: 1; min-width: 0; overflow: hidden; padding: 7px 9px; background: var(--ground); border: 1px solid var(--edge-line); color: var(--soft); font-size: 12px; line-height: 1.35; transform-origin: 0 0; transition: transform .5s var(--move); }
+[data-scene="software-factory"]:is([data-step="0"]) .f-in { transform: translate(var(--cx), var(--cy)) scale(var(--cs)); }
+[data-scene="software-factory"] .f-in > b { display: block; margin: -7px -9px 6px; padding: 0 9px; font-size: 14.5px; line-height: 27px; color: var(--ink); border-bottom: 1px solid var(--edge-line); white-space: nowrap; }
+[data-scene="software-factory"] .f-in pre { margin: 0; font: 10.5px/14px var(--mono); }
+[data-scene="software-factory"] .f-in mark { background: none; color: var(--ink); font-weight: 700; }
+[data-scene="software-factory"] .f-in p + p { margin-top: 5px; }
+[data-scene="software-factory"] .f-in .f-key { color: var(--ink); font-size: 14px; line-height: 1.28; font-weight: 600; }
+[data-scene="software-factory"] .f-brief i { font: 600 11.5px var(--mono); margin-right: 6px; }
+[data-scene="software-factory"] .f-old { background: var(--sheet); border-width: 2px; }
+[data-scene="software-factory"] .f-old > b { background: var(--light); color: var(--ground); line-height: 22px; }
+[data-scene="software-factory"] .f-chat { border-radius: 14px 14px 14px 0; }
+[data-scene="software-factory"] .f-chat > b { border: 0; margin-bottom: 0; }
+
+[data-scene="software-factory"] .f-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+[data-scene="software-factory"] .f-path { fill: none; stroke: var(--light); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .3s; }
+
+/* What came out: the office's board for the day. */
+[data-scene="software-factory"] .f-product { position: absolute; inset: calc(var(--in) + var(--gap)) 0 var(--foot); }
+[data-scene="software-factory"] .f-panel { position: absolute; inset: 0; background: var(--sheet); border: 1.5px solid var(--light); border-radius: 10px; transform-origin: 0 0; transition: transform .5s var(--move), opacity .15s; }
+[data-scene="software-factory"] .f-top { position: relative; height: var(--bar); padding: 0 16px; display: flex; align-items: center; gap: 14px; font-size: 14.5px; color: var(--soft); white-space: nowrap; border-bottom: 1px solid var(--line); transition: opacity .3s .15s; }
+[data-scene="software-factory"] .f-top b { font-size: 19px; letter-spacing: -.01em; color: var(--ink); }
+[data-scene="software-factory"] .f-legend { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+[data-scene="software-factory"] .f-legend i + i,
+[data-scene="software-factory"] .f-legend .f-depot { margin-left: 10px; }
+[data-scene="software-factory"] .f-van,
+[data-scene="software-factory"] .f-depot { flex: none; width: 9px; height: 9px; border: 1.5px solid currentColor; }
+[data-scene="software-factory"] .f-van { background: currentColor; }
+[data-scene="software-factory"] .f-time { position: absolute; inset: 0 12px 0 var(--who); }
+[data-scene="software-factory"] .f-time > * { position: absolute; --x: max(0%, (var(--s) - var(--t0)) / var(--hours) * 100%); left: var(--x); width: calc((var(--e) - var(--t0)) / var(--hours) * 100% - var(--x)); }
+[data-scene="software-factory"] .f-axis { position: relative; height: var(--axis); font-size: 14px; line-height: var(--axis); color: var(--soft); font-variant-numeric: tabular-nums; transition: opacity .3s .15s; }
+[data-scene="software-factory"] .f-lane { position: relative; height: var(--lane); border-top: 1px solid var(--line); transition: opacity .3s .15s; }
+[data-scene="software-factory"] .f-who { position: absolute; left: 16px; line-height: var(--lane); font-size: 15px; font-weight: 600; }
+[data-scene="software-factory"] .f-tickline { top: 0; bottom: 0; border-left: 1px solid color-mix(in srgb, var(--ink) 11%, transparent); }
+[data-scene="software-factory"] .f-job { z-index: 1; top: 4px; bottom: 4px; padding: 0 7px; margin-right: 2px; border-radius: 4px; background: var(--mid); color: var(--ink); display: flex; flex-direction: column; justify-content: center; font-size: 14px; line-height: 1.25; white-space: nowrap; border-right: 2px solid var(--sheet); transform-origin: 0 0; transition: transform .5s var(--move), opacity .15s, background-color .3s, color .3s; }
+[data-scene="software-factory"] .f-job b { font-size: 15px; }
+[data-scene="software-factory"] .f-job i { position: absolute; right: 7px; top: 7px; }
+[data-scene="software-factory"] .f-done { background: color-mix(in oklab, var(--mid) 32%, var(--sheet)); color: var(--soft); }
+[data-scene="software-factory"] .f-late { z-index: 2; background: var(--accent); color: var(--sheet); }
+[data-scene="software-factory"] .f-promise { top: 4px; bottom: 4px; border: 1.5px dashed var(--accent); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--ink); white-space: nowrap; transition: opacity .3s .15s; }
+[data-scene="software-factory"] .f-now { position: absolute; left: 0; right: 0; top: calc(var(--bar) + var(--axis)); height: calc(var(--lane) * 4); pointer-events: none; transition: opacity .3s; }
+[data-scene="software-factory"] .f-now i { top: 0; bottom: 0; border-left: 2px solid var(--ink); }
+
+[data-scene="software-factory"] .f-detail { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--bar) + var(--axis) + var(--lane) * 4); padding: 0 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; gap: 10px; transform-origin: 0 0; transition: transform .5s var(--move), opacity .2s; }
+[data-scene="software-factory"] .f-what { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; font-size: 15px; color: var(--soft); }
+[data-scene="software-factory"] .f-what b { font-size: 19px; letter-spacing: -.01em; color: var(--ink); }
+[data-scene="software-factory"] .f-what strong { margin-left: auto; font-size: 19px; font-weight: 680; color: var(--accent); }
+[data-scene="software-factory"] .f-facts { display: flex; gap: 28px; font-size: 16px; font-weight: 600; white-space: nowrap; }
+[data-scene="software-factory"] .f-facts span { display: block; font-size: 14px; font-weight: 400; color: var(--soft); }
+
+[data-scene="software-factory"] .f-checks { position: absolute; left: 0; right: 0; bottom: 0; height: 26px; display: flex; align-items: center; gap: 16px; font-size: 16px; font-weight: 600; white-space: nowrap; transition: opacity .3s; }
+[data-scene="software-factory"] .f-check { display: flex; align-items: center; gap: 5px; color: var(--soft); transition: color .2s; }
+[data-scene="software-factory"] .f-check svg { width: 16px; height: 16px; }
+[data-scene="software-factory"] .f-check path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .25s; }
+[data-scene="software-factory"] .f-checks .note { margin-left: auto; font-weight: 400; }
+
+/* 1: read. 2: the old system becomes the frame. 3: the table becomes jobs.
+   4: the requirement finds the late one. 5: the note asks why. 6: tested. */
+[data-scene="software-factory"]:is([data-step="0"]) .f-checks { opacity: 0; }
+[data-scene="software-factory"]:is([data-step="0"], [data-step="1"]) .f-panel { opacity: 0; transform: var(--from); }
+[data-scene="software-factory"]:is([data-step="0"], [data-step="1"]) :is(.f-top, .f-axis, .f-now) { opacity: 0; }
+[data-scene="software-factory"]:is([data-step="0"], [data-step="1"]) .f-lane { opacity: 0; }
+[data-scene="software-factory"]:is([data-step="0"], [data-step="1"], [data-step="2"]) .f-now { opacity: 0; }
+[data-scene="software-factory"]:is([data-step="0"], [data-step="1"], [data-step="2"]) .f-job { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(.5); }
+[data-scene="software-factory"] .f-job { transition-delay: calc(var(--n) * 22ms); }
+[data-scene="software-factory"]:is([data-step="0"], [data-step="1"], [data-step="2"], [data-step="3"], [data-step="4"]) .f-job { transition-delay: 0s; }
+[data-scene="software-factory"]:is([data-step="0"], [data-step="1"], [data-step="2"], [data-step="3"]) .f-promise { opacity: 0; }
+/* Until then it sits where it was planned, from 13:15. */
+[data-scene="software-factory"][data-step="3"] .f-late { transform: translateX(-181.25%); background: var(--mid); color: var(--ink); }
+[data-scene="software-factory"]:is([data-step="0"], [data-step="1"], [data-step="2"], [data-step="3"], [data-step="4"]) .f-detail { opacity: 0; transform: translate(var(--fx), var(--fy)) scale(.5); }
+[data-scene="software-factory"]:is([data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"], [data-step="6"]) .f-path-0,
+[data-scene="software-factory"]:is([data-step="3"], [data-step="4"], [data-step="5"], [data-step="6"]) .f-path-1,
+[data-scene="software-factory"]:is([data-step="4"], [data-step="5"], [data-step="6"]) .f-path-2,
+[data-scene="software-factory"]:is([data-step="5"], [data-step="6"]) .f-path-3,
+[data-scene="software-factory"]:is([data-step="1"], [data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"], [data-step="6"]) .f-check:nth-child(1) path,
+[data-scene="software-factory"]:is([data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"], [data-step="6"]) .f-check:nth-child(2) path,
+[data-scene="software-factory"]:is([data-step="5"], [data-step="6"]) .f-check:nth-child(3) path,
+[data-scene="software-factory"]:is([data-step="6"]) .f-check:nth-child(4) path { stroke-dashoffset: 0; }
+[data-scene="software-factory"]:is([data-step="1"], [data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"], [data-step="6"]) .f-check:nth-child(1),
+[data-scene="software-factory"]:is([data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"], [data-step="6"]) .f-check:nth-child(2),
+[data-scene="software-factory"]:is([data-step="5"], [data-step="6"]) .f-check:nth-child(3),
+[data-scene="software-factory"]:is([data-step="6"]) .f-check:nth-child(4) { color: var(--ink); }
+
+@container (max-height: 570px) {
+  [data-scene="software-factory"] .f-all { --in: 116px; --gap: 18px; --foot: 32px; --bar: 38px; --axis: 24px; --lane: 44px; }
+  [data-scene="software-factory"] .f-detail { gap: 4px; }
+  [data-scene="software-factory"] .f-what b,
+  [data-scene="software-factory"] .f-what strong { font-size: 18px; }
+  [data-scene="software-factory"] .f-job { top: 2px; bottom: 2px; line-height: 1.2; }
+  [data-scene="software-factory"] .f-promise { top: 2px; bottom: 2px; }
+}
+@container (max-width: 640px) {
+  [data-scene="software-factory"] :is(.f-legend, .f-job i) { display: none; }
+  [data-scene="software-factory"] .f-top > span { margin-left: auto; }
+  [data-scene="software-factory"] .f-facts { gap: 20px; }
+}
+/* Narrow: the afternoon only. */
+@container (max-width: 545px) {
+  [data-scene="software-factory"] .f-all { --who: 52px; --t0: 12; --hours: 5; }
+  [data-scene="software-factory"] .f-am { display: none; }
+  [data-scene="software-factory"] .f-long { display: none; }
+  [data-scene="software-factory"] .f-short { display: inline; }
+  [data-scene="software-factory"] .f-inputs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  [data-scene="software-factory"] .f-in { padding: 7px 6px; }
+  [data-scene="software-factory"] .f-in > b { margin-inline: -6px; padding-inline: 6px; font-size: 14px; }
+  [data-scene="software-factory"] .f-who { left: 11px; font-size: 14.5px; }
+  [data-scene="software-factory"] .f-time { right: 8px; }
+  [data-scene="software-factory"] .f-top,
+  [data-scene="software-factory"] .f-detail { padding-inline: 11px; }
+  [data-scene="software-factory"] .f-brief i { display: block; }
+  [data-scene="software-factory"] .f-facts { flex-wrap: wrap; gap: 6px 26px; }
+}
+@container (max-width: 545px) and (max-height: 500px) {
+  [data-scene="software-factory"] .f-all { --in: 116px; --gap: 14px; --foot: 27px; --bar: 34px; --axis: 22px; --lane: 40px; }
+  [data-scene="software-factory"] .f-dana { display: none; }
+  [data-scene="software-factory"] .f-now { height: calc(var(--lane) * 3); }
+  [data-scene="software-factory"] .f-detail { top: calc(var(--bar) + var(--axis) + var(--lane) * 3); gap: 5px; }
+  [data-scene="software-factory"] .f-top b { font-size: 17px; }
+  [data-scene="software-factory"] .f-what > span { display: none; }
+  [data-scene="software-factory"] .f-what b,
+  [data-scene="software-factory"] .f-what strong { font-size: 16.5px; }
+  [data-scene="software-factory"] .f-facts { gap: 3px 18px; font-size: 14.5px; line-height: 1.3; }
+  [data-scene="software-factory"] .f-facts p { display: flex; gap: 6px; }
+  [data-scene="software-factory"] .f-job { font-size: 14px; padding: 0 5px; line-height: 1.15; }
+  [data-scene="software-factory"] .f-job b { font-size: 14px; }
+  [data-scene="software-factory"] .f-job i { right: 5px; top: 5px; width: 8px; height: 8px; }
+  [data-scene="software-factory"] .f-promise span { display: none; }
+  [data-scene="software-factory"] .f-in .f-key { line-height: 1.17; }
+  [data-scene="software-factory"] .f-checks { height: 20px; gap: 9px; font-size: 15px; }
+}

@@ -1,0 +1,80 @@
+[data-scene="anchor"] .a-all { position: absolute; inset: 0; }
+[data-scene="anchor"] p { margin: 0; max-width: none; }
+[data-scene="anchor"] .a-win { position: absolute; padding: 0 20px; transition: opacity .3s, transform .45s var(--move); }
+[data-scene="anchor"] .a-bar { display: flex; gap: 12px; align-items: center; height: 46px; margin: 0 -20px 14px; padding: 0 20px; border-bottom: 1px solid var(--line); font-size: 18px; font-weight: 640; }
+[data-scene="anchor"] .a-bar .note { font-weight: 400; }
+[data-scene="anchor"] .a-code { font: 16px/28px var(--mono); white-space: nowrap; }
+[data-scene="anchor"] .a-dim { color: var(--soft); }
+
+[data-scene="anchor"] .a-fact { display: inline-flex; align-items: center; height: 40px; padding: 0 14px; font-size: 16.5px; font-weight: 640; white-space: pre; border-radius: 4px; }
+[data-scene="anchor"] .a-fact code { font: 600 .94em var(--mono); }
+/* Where the strip sits, or sat before it left. */
+[data-scene="anchor"] .a-slot { width: max-content; height: 40px; }
+[data-scene="anchor"] .a-slot .a-fact { visibility: hidden; }
+[data-scene="anchor"] .a-claude .a-slot { margin-top: 10px; border-radius: 4px; }
+[data-scene="anchor"] .a-claude .a-slot .a-fact { visibility: visible; opacity: 0; outline: 1px dashed var(--soft); outline-offset: -1px; }
+[data-scene="anchor"]:not([data-step="0"], [data-step="1"]) .a-claude .a-fact { opacity: 1; }
+
+[data-scene="anchor"] .a-strip { position: absolute; left: 0; top: 0; background: var(--accent); color: var(--ground); transform: translate(var(--mx), var(--my)); transition: transform .75s cubic-bezier(.5, 0, .15, 1), opacity .25s; }
+[data-scene="anchor"][data-step="0"] .a-strip-1 { opacity: 0; transform: translate(var(--ax), calc(var(--ay) + 8px)); }
+[data-scene="anchor"][data-step="1"] .a-strip-1 { transform: translate(var(--ax), var(--ay)); }
+[data-scene="anchor"]:is([data-step="0"], [data-step="1"], [data-step="2"]) :is(.a-strip-2, .a-strip-3) { opacity: 0; transition: none; }
+[data-scene="anchor"]:is([data-step="4"], [data-step="5"], [data-step="6"]) .a-strip-2 { transform: translate(var(--ux), var(--uy)); }
+[data-scene="anchor"][data-step="6"] .a-strip-3 { transform: translate(var(--xx), var(--xy)); }
+
+[data-scene="anchor"] .a-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+[data-scene="anchor"] .a-path { fill: none; stroke: var(--light); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .6s cubic-bezier(.5, 0, .15, 1); }
+[data-scene="anchor"]:not([data-step="0"], [data-step="1"]) .a-path-1,
+[data-scene="anchor"]:is([data-step="4"], [data-step="5"], [data-step="6"]) .a-path-2,
+[data-scene="anchor"][data-step="6"] .a-path-3 { stroke-dashoffset: 0; }
+
+[data-scene="anchor"] .a-claude { left: 0; top: 0; width: 440px; height: 186px; }
+[data-scene="anchor"] .a-memory { position: absolute; left: 140px; right: 0; top: 214px; }
+[data-scene="anchor"] .a-title { font-size: 20px; font-weight: 640; line-height: 38px; }
+[data-scene="anchor"] .a-old { font-size: 17px; line-height: 36px; color: var(--soft); border-bottom: 1px solid var(--line); padding-left: 14px; }
+[data-scene="anchor"] .a-win:is(.a-cursor, .a-codex) { padding: 0 17px; height: 178px; }
+[data-scene="anchor"] :is(.a-cursor, .a-codex) .a-bar { margin-inline: -17px; padding-inline: 17px; }
+[data-scene="anchor"] .a-cursor { left: 33px; bottom: 30px; width: 370px; }
+[data-scene="anchor"] .a-codex { right: 0; bottom: 0; width: 332px; }
+[data-scene="anchor"]:is([data-step="0"], [data-step="1"], [data-step="2"]) .a-cursor,
+[data-scene="anchor"]:is([data-step="0"], [data-step="1"], [data-step="2"], [data-step="3"], [data-step="4"]) .a-codex { opacity: 0; transform: translateY(20px); }
+[data-scene="anchor"] :is(.a-cursor, .a-codex) .a-slot + .a-code { margin-top: 10px; }
+
+@container (max-height: 570px) {
+  [data-scene="anchor"] .a-bar { height: 38px; margin-bottom: 8px; }
+  [data-scene="anchor"] .a-code { line-height: 24px; }
+  [data-scene="anchor"] :is(.a-fact, .a-slot) { height: 36px; }
+  [data-scene="anchor"] .a-claude { height: 150px; }
+  [data-scene="anchor"] .a-claude .a-slot { margin-top: 6px; }
+  [data-scene="anchor"] .a-memory { top: 164px; }
+  [data-scene="anchor"] .a-title { line-height: 34px; }
+  [data-scene="anchor"] .a-old { line-height: 30px; }
+  [data-scene="anchor"] .a-old:last-child { display: none; }
+  [data-scene="anchor"] .a-win:is(.a-cursor, .a-codex) { height: 152px; }
+  [data-scene="anchor"] :is(.a-cursor, .a-codex) .a-slot + .a-code { margin-top: 6px; }
+  [data-scene="anchor"] .a-cursor { bottom: 28px; }
+}
+/* Not wide enough for two sessions side by side, so they step down the page. */
+@container (max-width: 640px) {
+  [data-scene="anchor"] .a-claude { width: auto; right: 90px; }
+  [data-scene="anchor"] .a-memory { left: 40px; right: 40px; top: 172px; }
+  [data-scene="anchor"] .a-win:is(.a-cursor, .a-codex) { height: 92px; }
+  [data-scene="anchor"] :is(.a-cursor, .a-codex) .a-code { display: none; }
+  [data-scene="anchor"] .a-cursor { left: 0; right: 90px; width: auto; bottom: 110px; }
+  [data-scene="anchor"] .a-codex { left: 90px; right: 0; width: auto; }
+}
+@container (max-width: 470px) {
+  [data-scene="anchor"] .a-fact { font-size: 15px; padding: 0 10px; }
+  [data-scene="anchor"] .a-bar { height: 34px; font-size: 17px; }
+  [data-scene="anchor"] .a-win, [data-scene="anchor"] .a-win:is(.a-cursor, .a-codex) { padding: 0 11px; }
+  [data-scene="anchor"] .a-win .a-bar, [data-scene="anchor"] :is(.a-cursor, .a-codex) .a-bar { margin-inline: -11px; padding-inline: 12px; }
+  [data-scene="anchor"] .a-claude { right: 36px; height: 116px; }
+  [data-scene="anchor"] .a-claude .a-dim { display: none; }
+  [data-scene="anchor"] .a-code { font-size: 15px; }
+  [data-scene="anchor"] .a-memory { left: 11px; right: 36px; top: 132px; }
+  [data-scene="anchor"] .a-title { font-size: 18px; line-height: 32px; }
+  [data-scene="anchor"] .a-old { font-size: 15.5px; padding-left: 10px; }
+  [data-scene="anchor"] .a-win:is(.a-cursor, .a-codex) { height: 87px; }
+  [data-scene="anchor"] .a-cursor { right: 48px; bottom: 101px; }
+  [data-scene="anchor"] .a-codex { left: 30px; }
+}
