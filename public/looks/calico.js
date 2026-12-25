@@ -85,7 +85,7 @@
     }
 
     /* section borders and numbered stamps */
-    var secs = [].slice.call(document.querySelectorAll('main > .slope, main > .sec'));
+    var secs = [].slice.call(document.querySelectorAll('main > .sec'));
     secs.forEach(function (s, i) {
       if (s.querySelector(':scope > .cal-band')) return;
       var b = h('div', 'cal-band', '<i></i><b><span>' + pad(i + 1) + '</span><span>of ' + pad(secs.length) + '</span></b>');
@@ -110,7 +110,7 @@
 
     /* selvedge along the left edge */
     if (!document.querySelector('.cal-selv')) {
-      var line = 'Priyank Patel ♦ AI product engineer ♦ Ahmedabad, India ♦ 23.02°N 72.57°E ♦ woven on the Anthropic SDK ♦ ';
+      var line = 'Priyank Patel ♦ AI product engineer ♦ Ahmedabad, India ♦ 23.02°N 72.57°E ♦ woven on open-weight models ♦ ';
       var sv = h('div', 'cal-selv', '<div>' + new Array(8).join(line) + '</div>'); sv.setAttribute('aria-hidden', 'true');
       document.body.appendChild(sv);
       if (!reduce) {

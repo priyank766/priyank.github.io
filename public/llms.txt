@@ -1,6 +1,6 @@
 # Priyank Patel
 
-> AI product engineer and forward deployed engineer in Ahmedabad, India. He builds multi-agent systems that executives use at work, reviews code for Kubeflow's MCP server (CNCF), and is in his final year of a B.E. at L.D. College of Engineering (2023 - 2027).
+> AI product engineer and forward deployed engineer in Ahmedabad, India. He takes multi-agent systems from client scoping to production, is a Code Reviewer for Kubeflow's MCP server (CNCF), and is in his final year of a B.E. at L.D. College of Engineering (2023 - 2027).
 
 This file is a plain-text summary of https://priyank.is-a.dev/ for AI agents and LLMs. Everything here is also on the page.
 
@@ -15,22 +15,26 @@ This file is a plain-text summary of https://priyank.is-a.dev/ for AI agents and
 ## Work
 
 - AI product engineer at SaarthiOS (https://saarthios.com/), since June 2026.
-- Built Right Hand, an AI chief of staff. It reads an executive's mail and documents, works out what needs their attention today, and drafts the next step in their usual tone.
-- Multi-agent system on the Anthropic SDK and AWS Bedrock. Live with three clients; used by promoters, CFOs and CEOs. He works with them directly.
+- He works on Right Hand, an AI assistant for executives, built for three enterprise clients and in live use. He built its backend, database and agents: they learn how an executive works, group related mail, and rank hundreds of open items to surface the top five. Delivery is through WhatsApp, as text or voice, on top of Microsoft 365 and Gmail.
+- He scoped it directly with client executives and built the first client's version alone, then helped replace its rule-based core with agents that need settings, not code, for each new client. It runs on a self-hosted open-weight LLM (vLLM on AWS).
 
 ## Open source
 
-- Code Reviewer for Kubeflow's MCP server (https://github.com/kubeflow/mcp-server) and a member of the Kubeflow organization (CNCF).
-- Contributions to kubeflow/mcp-server and kubeflow/sdk: tracing for tool calls, a confirmation step before training jobs are changed, bounded memory when reading job logs, reliability fixes.
+- Code Reviewer for Kubeflow's MCP server (https://github.com/kubeflow/mcp-server) and a member of the Kubeflow organization (CNCF). Contributing since February 2026.
+- Reviews incoming pull requests for security, reliability and test coverage. Catches include tool calls that bypass rate limiting and audit logging, and credentials left visible in logs.
+- Contributes to kubeflow/mcp-server and kubeflow/sdk: OpenTelemetry tracing for tool calls, a preview-and-confirm step before agents change training jobs, parallel model and dataset downloads.
 
 ## Projects
 
+- [Attendance Desk](https://priyank.is-a.dev/#attendance-desk): document-processing agent deployed with an enterprise client, built alone in under four weeks. LLMs and OCR read attendance requests from emails, spreadsheets and scans; a deterministic policy engine proposes each action for approval. Works a portal that has no API through Playwright, with signed approvals, daily limits and a check after every change.
+- [PoC Factory](https://priyank.is-a.dev/#poc-factory): multi-agent software factory that turns raw client documents into a deployed, tested proof of concept. 15 specialized agents in quality-gated phases, 10 PoCs shown to clients. On a benchmark brief it cut the time to an approved plan from 93 to 58 minutes and matched 19 of 19 expected findings.
 - [Anchor](https://anchormem.me/): local-first MCP server that gives coding agents (Claude Code, Cursor, Cline, Codex) shared memory per project. Cut 98,200 tokens of transcript to 2,239 across eight scenarios (44x) while keeping every critical fact; recall under 4 ms at 10,000 memories. Install: `npx @anchormem/anchor init`.
-- [RLM](https://priyank766.github.io/RLM/): reproduction of Recursive Language Models (Zhang, Kraska & Khattab, 2025) with a 2B model on a 6 GB laptop GPU. At 64K tokens the recursive setup found the needle 67% of the time vs 33% for the same model reading directly.
+- [Odoo Connector Platform](https://priyank.is-a.dev/#odoo-connector): ERP tool layer for AI agents. 90+ typed tools across 14 Odoo apps, with policy checks, human approval and an audit log on every write; 70 integration tests on Odoo 17, 18 and 19. Includes an order-to-cash agent that finds out why a customer has not paid and drafts the next step for approval.
+- [RLM](https://priyank766.github.io/RLM/): reimplementation of Recursive Language Models (Zhang, Kraska & Khattab, 2025) with a 2B model on a 6 GB laptop GPU. At 64K tokens the recursive setup found the needle 67% of the time vs 33% for the same model reading directly, which no longer fits the document in its context at that length. A small test; up to 32K tokens direct reading does as well or better.
 - [Hermes-BIO](https://github.com/priyank766/Hermes-BIO): agentic drug-discovery harness over UniProt, OpenTargets, RCSB PDB, AlphaFold DB and ChEMBL. Recovered the textbook target in 6 of 6 benchmark diseases, about 38 s each.
 - [Review Suite](https://priyank766.github.io/OpenSource-SKILL/): eight agent skills for reviewing pull requests like a maintainer. Install: `npx skills add priyank766/OpenSource-SKILL`.
 - [Cortex](https://github.com/priyank766/Cortex): agent workspace that works inside a real project folder, with scoped file access and a Docker-sandboxed shell behind approvals.
 
 ## Skills
 
-Multi-agent systems, MCP, RAG, evals, fine-tuning (QLoRA/SFT), voice agents. Python, TypeScript, Go. Anthropic SDK, LangGraph, Google ADK, PyTorch. FastAPI, React. Docker, GCP, AWS Bedrock.
+Multi-agent systems, MCP, RAG, knowledge graphs, evals, vLLM, fine-tuning (QLoRA/SFT), voice (STT/TTS). Python, TypeScript. Anthropic SDK, Claude Code, LangGraph, Google ADK, PyTorch. FastAPI, Node.js, React, WebSockets, Playwright. Microsoft Graph, WhatsApp Business, Odoo. Docker, Kubernetes, Terraform, AWS (GPU, Bedrock), GCP (Cloud Run). PostgreSQL, SQLite.

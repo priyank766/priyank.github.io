@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Priyank Patel</title>
-<meta name="description" content="Priyank Patel is an AI product engineer in Ahmedabad. He builds AI agents that people rely on at work, reviews code for Kubeflow, and is in his final year of engineering school.">
+<meta name="description" content="Priyank Patel is an AI product engineer in Ahmedabad. He takes multi-agent systems from client scoping to production, reviews code for Kubeflow&rsquo;s MCP server, and is in his final year of engineering school.">
 <meta name="author" content="Priyank Patel">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://priyank.is-a.dev/">
@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <meta property="og:site_name" content="Priyank Patel">
 <meta property="og:title" content="Priyank Patel · AI product engineer">
-<meta property="og:description" content="AI product engineer at SaarthiOS. Code Reviewer for Kubeflow&rsquo;s MCP server.">
+<meta property="og:description" content="I take multi-agent systems from client scoping to production. Code Reviewer for Kubeflow&rsquo;s MCP server.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://priyank.is-a.dev/">
 <meta property="og:image" content="https://priyank.is-a.dev/og-image-v2.png?v=2">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Priyank Patel">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Priyank Patel · AI product engineer">
-<meta name="twitter:description" content="AI product engineer at SaarthiOS. Code Reviewer for Kubeflow&rsquo;s MCP server.">
+<meta name="twitter:description" content="I take multi-agent systems from client scoping to production. Code Reviewer for Kubeflow&rsquo;s MCP server.">
 <meta name="twitter:image" content="https://priyank.is-a.dev/og-image-v2.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,59 +152,6 @@ code { font-family: var(--mono); font-size: .78em; }
 .roast.show { opacity: 1; transform: none; }
 .roast small { display: block; color: var(--muted); margin-top: 4px; font-size: .6875rem; }
 
-/* Timeline: every public repo, standing on the day it was created */
-.slope { padding: clamp(36px, 5vw, 64px) 0 clamp(48px, 7vw, 88px); border-top: 1px solid var(--rule); }
-.slope-head { display: grid; grid-template-columns: 1fr; gap: 10px 56px; margin-bottom: clamp(24px, 3vw, 36px); }
-@media (min-width: 900px) { .slope-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: end; } }
-.slope-head h2 { font-size: clamp(1.75rem, 3.2vw, 2.625rem); line-height: 1.08; letter-spacing: -.02em; }
-.slope-head p { margin: 0; color: var(--ink-2); font-size: 1.0625rem; max-width: 34em; text-wrap: pretty; }
-.tl { position: relative; }
-.tl-card { min-height: 112px; padding: 0 0 20px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; align-items: end; }
-.tl-date { grid-column: 1 / -1; font-family: var(--mono); font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.tl-name { font-size: clamp(1.5rem, 2.8vw, 2rem); line-height: 1.15; letter-spacing: -.015em; overflow-wrap: anywhere; }
-.tl-desc { grid-column: 1; color: var(--ink-2); font-size: 1.0625rem; max-width: 42em; margin: 2px 0 0; min-height: 1.55em; text-wrap: pretty; }
-.tl-go { grid-column: 2; grid-row: 2 / span 2; align-self: end; font-family: var(--sans); font-size: .875rem; white-space: nowrap; padding: 6px 0; }
-.tl-go[hidden] { display: none; }
-.band { position: relative; outline-offset: 8px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
-.band .axis { position: absolute; background: var(--ink); opacity: .55; }
-.band .nm { position: absolute; font-family: var(--mono); font-size: 12.5px; line-height: 15px; white-space: nowrap; color: var(--muted); cursor: pointer; transition: color .15s, opacity .4s ease, transform .4s cubic-bezier(.2,.7,.2,1); }
-.band .nm.big { color: var(--ink); font-size: 13.5px; }
-.band .nm.on { color: var(--accent-ink); }
-.band .tk { position: absolute; background: var(--tick); transition: background-color .15s; }
-.band .tk.big { background: var(--ink-2); }
-.band .tk.on { background: var(--accent); }
-.band .ms { position: absolute; font-family: var(--sans); font-size: 13px; line-height: 1.25; color: var(--ink); cursor: pointer; white-space: nowrap; }
-.band .ms small { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); }
-.band .ms.on { color: var(--accent-ink); }
-.band .ms::before { content: ""; position: absolute; background: var(--ink); }
-.band .dot { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--ink); }
-.band .dot.solid { background: var(--ink); }
-.band .dot.on { background: var(--accent); border-color: var(--accent); }
-.band .mo { position: absolute; font-family: var(--mono); font-size: 11px; color: var(--muted); white-space: nowrap; }
-.band .mo.yr { color: var(--ink); }
-.band svg { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
-.band svg path { fill: none; stroke: var(--tick); stroke-width: 1; }
-.band svg path.on { stroke: var(--accent); }
-.band.pre .nm, .band.pre .ms, .band.pre .tk.it, .band.pre .dot, .band.pre path { opacity: 0; }
-.band .tk.it, .band .dot, .band path { transition: opacity .3s ease, background-color .15s; }
-.band.pre.h .nm { transform: rotate(180deg) translateY(-14px); }
-.band.h .nm { writing-mode: vertical-rl; transform: rotate(180deg); padding: 2px 0; }
-.band.h .ms::before { display: none; }
-.band.h .ms { padding-left: 9px; border: 0; }
-.band.h .ms.right { padding-left: 0; padding-right: 9px; text-align: right; }
-.band.v .nm { padding: 2px 0; font-size: 13px; line-height: 16px; }
-.band.v .nm.big { font-size: 14px; }
-.band.v .ms { font-size: 13px; }
-.band.v .ms small { display: inline; margin-left: 6px; }
-.tl-hint { font-family: var(--sans); font-size: .8125rem; color: var(--muted); margin: 18px 0 0; }
-@media (max-width: 759px) {
-  .tl-card { position: sticky; top: 56px; z-index: 3; background: var(--bg); padding: 12px 0 14px; margin-bottom: 18px; min-height: 0; border-bottom: 1px solid var(--rule); grid-template-columns: 1fr; transition: top .5s cubic-bezier(.16, 1, .3, 1); }
-  html.bar-hidden .tl-card { top: 2px; }
-  .tl-card .tl-desc { min-height: 3.1em; font-size: 1rem; line-height: 1.5; }
-  .tl-name { font-size: 1.375rem; }
-  .tl-go { grid-column: 1; grid-row: auto; padding: 2px 0 0; }
-}
-
 /* Sections */
 .sec { border-top: 1px solid var(--rule); padding: clamp(44px, 6vw, 80px) 0; }
 .sec-grid { display: grid; grid-template-columns: 1fr; gap: 18px 48px; }
@@ -288,7 +235,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
    ===================================================================== */
 :root { --eo: cubic-bezier(.16, 1, .3, 1); --eio: cubic-bezier(.77, 0, .18, 1); --eb: cubic-bezier(.34, 1.56, .64, 1); --glow: var(--accent); }
 html.lenis, html.lenis body { scroll-behavior: auto !important; height: auto; }
-.sec, .slope { position: relative; }
+.sec { position: relative; }
 /* arrival cue after a jump: an orange rule sweeps the top of the section, then fades */
 .arrive::after { content: ""; position: absolute; z-index: 2; left: 0; right: 0; top: -1px; height: 2px; background: var(--glow); transform-origin: 0 50%; animation: arrive 1.6s var(--eio) forwards; pointer-events: none; }
 @keyframes arrive { 0% { transform: scaleX(0); } 50% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
@@ -559,18 +506,6 @@ html.quick .shutter { display: flex; position: fixed; inset: 0; z-index: 100; po
 ::view-transition-old(root) { z-index: 1; }
 ::view-transition-new(root) { z-index: 9999; }
 
-/* timeline is scrubbed by scroll on desktop */
-@media (min-width: 760px) {
-  .js .slope.scrub { height: 175vh; padding: 0; }
-  .js .slope.scrub > .wrap { position: sticky; top: 56px; min-height: calc(100vh - 56px); display: flex; flex-direction: column; justify-content: center; padding-top: 24px; padding-bottom: 24px; }
-}
-
-/* phone timeline: names stand up in order as you scroll, and lie back down going up */
-.band.vs .nm, .band.vs .ms, .band.vs .tk, .band.vs .dot, .band.vs path, .band.vs .mo { transition: opacity .35s ease, transform .5s var(--eo), color .15s, background-color .15s; }
-.band.vs .off { opacity: 0 !important; transform: translateX(-10px); }
-.band.vs path.off, .band.vs .tk.off, .band.vs .dot.off { transform: none; }
-.band.vs .axis { transform-origin: 0 0; transition: transform .25s linear; }
-.tl-card > * { will-change: auto; }
 /* phones: project headers pin while you read the body below them */
 @media (max-width: 699px) {
   .js .proj > div:first-child { position: sticky; top: 56px; z-index: 2; background: var(--bg); padding: 10px 0 8px; margin-top: -10px; transition: top .5s var(--eo); }
@@ -660,8 +595,6 @@ html.quick .shutter { display: flex; position: fixed; inset: 0; z-index: 100; po
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; animation-duration: .01ms !important; animation-delay: 0s !important; }
   .loader, .shutter, .progress { display: none !important; }
   html.loading body { overflow: auto; }
-  .js .slope.scrub { height: auto; }
-  .js .slope.scrub > .wrap { position: static; min-height: 0; }
   .js .lit-words .w { color: inherit; }
   .sheet-body .pl, .cmdk .ck { animation: none !important; }
   .sheet-h, .sheet-body { transform: none; }
@@ -750,7 +683,7 @@ main:focus, section:focus, article:focus { outline: none; }
         <figure class="portrait"><img src="/priyank.jpg" width="400" height="400" alt="My GitHub avatar: a figure in a white cap and jacket, covered in daisies."></figure>
           <p class="lede">I build AI agents that people rely on at work, and I deploy them myself.</p>
           <dl class="facts">
-            <div><dt>Work</dt><dd>AI product engineer at <a href="https://saarthios.com/" target="_blank" rel="noopener">SaarthiOS</a>. My agents are live with three clients and used by their CEOs and CFOs.</dd></div>
+            <div><dt>Work</dt><dd>AI product engineer at <a href="https://saarthios.com/" target="_blank" rel="noopener">SaarthiOS</a>. I build agents that enterprise clients use, and work with their executives directly.</dd></div>
             <div><dt>Open source</dt><dd>Code Reviewer on <a href="https://github.com/kubeflow/mcp-server" target="_blank" rel="noopener">Kubeflow&rsquo;s MCP server</a>, a CNCF project.</dd></div>
             <div><dt>School</dt><dd>B.E. at L.D. College of Engineering, Ahmedabad, 2023&nbsp;&ndash;&nbsp;2027. Final year.</dd></div>
           </dl>
@@ -766,41 +699,43 @@ main:focus, section:focus, article:focus { outline: none; }
     <div class="graph-cap" hidden></div>
   </section>
 
-  <section class="slope scrub" id="slope" aria-labelledby="slope-h">
-    <div class="wrap">
-      <div class="slope-head">
-        <h2 id="slope-h"><span id="span-word">Fifteen</span> months on GitHub</h2>
-        <p>Everything I&rsquo;ve put on GitHub since June 2025, each repo on the day I started it, with a few milestones below the line. Point at a name to see what it is.</p>
-      </div>
-      <div class="tl" id="tl">
-        <div class="tl-card" aria-hidden="true">
-          <div class="tl-date" id="tl-date">&nbsp;</div>
-          <div class="tl-name" id="tl-name">&nbsp;</div>
-          <p class="tl-desc" id="tl-desc">&nbsp;</p>
-          <a class="tl-go" id="tl-go" href="#" hidden tabindex="-1">Read more</a>
-        </div>
-        <div class="band pre" id="band" tabindex="0" role="slider" aria-label="My public repos and milestones, oldest to newest. Use the arrow keys to move, Enter to open." aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"></div>
-        <p class="tl-hint" id="tl-hint">Point at a name to see what it is. Click to open it.</p>
-        <ol class="vh" id="tl-list" aria-label="All of them, as a list"></ol>
-      </div>
-    </div>
-  </section>
-
   <section class="sec" id="now" aria-labelledby="now-h">
     <div class="wrap sec-grid">
       <h2 id="now-h">Work<small>SaarthiOS, since June 2026</small></h2>
       <div class="prose lit-words">
-        <p>I&rsquo;m an AI product engineer at <a href="https://saarthios.com/" target="_blank" rel="noopener">SaarthiOS</a>, where I built Right Hand, an AI chief of staff. It reads an executive&rsquo;s mail and documents, works out the few things that need them today, and drafts the next step the way they&rsquo;d write it.</p>
-        <p>It runs as a team of agents on the Anthropic SDK and AWS Bedrock. It&rsquo;s live with three clients, the people using it are promoters, CFOs and CEOs, and I work with them directly.</p>
+        <p>I&rsquo;m an AI product engineer at <a href="https://saarthios.com/" target="_blank" rel="noopener">SaarthiOS</a>, working on Right Hand, an AI assistant for executives. I built its backend, database and agents. It learns how someone works, groups related mail, and ranks hundreds of open items down to the five that matter most. It reaches them on WhatsApp, as text or voice.</p>
+        <p>It&rsquo;s built for three enterprise clients and in live use. I scoped it with their executives directly and wrote the first client&rsquo;s version alone. Now it&rsquo;s agents you set up with settings instead of code, running on an open-weight model we host ourselves with vLLM on AWS.</p>
       </div>
     </div>
   </section>
 
   <section class="sec" id="projects" aria-labelledby="projects-h">
     <div class="wrap sec-grid">
-      <h2 id="projects-h">Projects<small>Built on my own time</small></h2>
+      <h2 id="projects-h">Projects<small>Things I&rsquo;ve built</small></h2>
       <div>
         <div class="projects">
+          <article class="proj" id="attendance-desk">
+            <div>
+              <h3><span>Attendance Desk</span></h3>
+              <p class="meta">Python, Playwright, PostgreSQL</p>
+            </div>
+            <div class="body">
+              <p>It reads attendance requests out of emails, spreadsheets and scans, and a fixed set of policy rules, not a model, decides what to propose. A person approves it. I built it alone and took it from an empty repo to an enterprise client using it in under four weeks.</p>
+              <p>The client&rsquo;s portal has no API, so it works the portal through a browser: it reads and updates the records, checks every change afterwards, and emails the replies. Approvals are signed, and there&rsquo;s a daily limit on what it can change.</p>
+            </div>
+          </article>
+
+          <article class="proj" id="poc-factory">
+            <div>
+              <h3><span>PoC Factory</span></h3>
+              <p class="meta">Claude Code plugin, Python,<br>Next.js, PostgreSQL</p>
+            </div>
+            <div class="body">
+              <p>It takes a client&rsquo;s raw documents and turns them into a deployed, tested proof of concept. Fifteen specialized agents work through it in phases, and nothing moves on until it passes a quality gate. Ten of its PoCs have been shown to clients.</p>
+              <p>On a benchmark brief it cut the time to an approved plan from 93 minutes to 58 and matched all 19 expected findings. Seventeen hooks keep client files read-only, stop one client&rsquo;s data reaching another, and protect demos that are running.</p>
+            </div>
+          </article>
+
           <article class="proj" id="anchor">
             <div>
               <h3><a href="https://anchormem.me/" target="_blank" rel="noopener">Anchor</a></h3>
@@ -812,14 +747,25 @@ main:focus, section:focus, article:focus { outline: none; }
             </div>
           </article>
 
+          <article class="proj" id="odoo-connector">
+            <div>
+              <h3><span>Odoo Connector Platform</span></h3>
+              <p class="meta">Python, MCP, REST,<br>Terraform, Cloud Run</p>
+            </div>
+            <div class="body">
+              <p>A tool layer that lets AI agents work inside an ERP without making a mess of it: more than 90 typed tools across 14 Odoo apps. Every write goes through policy checks, a person&rsquo;s approval and an audit log. Seventy integration tests run against Odoo 17, 18 and 19.</p>
+              <p>On top of it sits an order-to-cash agent. It works out why a customer hasn&rsquo;t paid, drafts the next step for a manager to approve, and posts it to the invoice.</p>
+            </div>
+          </article>
+
           <article class="proj" id="rlm">
             <div>
               <h3><a href="https://priyank766.github.io/RLM/" target="_blank" rel="noopener">RLM</a></h3>
-              <p class="meta">May 2026 &middot; Python, Ollama, QLoRA<br><a href="https://priyank766.github.io/RLM/" target="_blank" rel="noopener">write-up</a> &middot; <a href="https://github.com/priyank766/RLM" target="_blank" rel="noopener">code</a></p>
+              <p class="meta">May 2026 &middot; Python, Ollama, Qwen<br><a href="https://priyank766.github.io/RLM/" target="_blank" rel="noopener">write-up</a> &middot; <a href="https://github.com/priyank766/RLM" target="_blank" rel="noopener">code</a></p>
             </div>
             <div class="body">
               <p>I wanted to know if the Recursive Language Models paper holds up on hardware like mine, a laptop with a 6&nbsp;GB GPU, so I rebuilt it with a 2B Qwen model. The long document never goes into the prompt. It sits in a Python REPL, and the model writes code to search it and calls itself on the parts it needs.</p>
-              <p>At 64K tokens it found the needle 67% of the time, against 33% when the same model read the document directly. Up to 16K the plain model does as well or better, and a recursive answer takes about a minute instead of 15 seconds. All of it is in the write-up.</p>
+              <p>At 64K tokens it found the needle 67% of the time, against 33% when the same model read the document directly. That&rsquo;s a small test, and the document no longer fits the plain model&rsquo;s context there. Up to 32K the plain model does as well or better, and a recursive answer takes about a minute instead of 15 seconds. All of it is in the write-up.</p>
             </div>
           </article>
 
@@ -864,7 +810,8 @@ main:focus, section:focus, article:focus { outline: none; }
     <div class="wrap sec-grid">
       <h2 id="oss-h">Open source<small>Kubeflow, a CNCF project</small></h2>
       <div class="prose">
-        <p>I&rsquo;m a Code Reviewer for <a href="https://github.com/kubeflow/mcp-server" target="_blank" rel="noopener">Kubeflow&rsquo;s MCP server</a> and a member of the Kubeflow organization. My own changes to kubeflow/mcp-server and kubeflow/sdk are mostly the unglamorous kind: tracing for tool calls, a confirmation step before a training job gets changed, bounded memory when reading job logs.</p>
+        <p>I&rsquo;m a Code Reviewer for <a href="https://github.com/kubeflow/mcp-server" target="_blank" rel="noopener">Kubeflow&rsquo;s MCP server</a> and a member of the Kubeflow organization. I review incoming pull requests for security, reliability and test coverage, and catch things like tool calls that slip past rate limiting and audit logging, or credentials left visible in logs.</p>
+        <p>I also contribute to kubeflow/mcp-server and kubeflow/sdk, mostly the unglamorous kind of change: tracing for tool calls, a preview-and-confirm step before an agent changes a training job, parallel model and dataset downloads.</p>
       </div>
     </div>
   </section>
@@ -985,7 +932,7 @@ import Lenis from 'lenis';
   function arrive(el) {
     if (reduce) return;
     // a project gets the same landing cue as a section: its top rule sweeps orange
-    var sec = el.matches('.sec, .slope, .proj') ? el : null;
+    var sec = el.matches('.sec, .proj') ? el : null;
     if (sec) { sec.classList.remove('arrive'); void sec.offsetWidth; sec.classList.add('arrive'); setTimeout(function () { sec.classList.remove('arrive'); }, 1700); }
     var h2 = sec && sec.querySelector('h2.sc');
     // a jump can outrun the observer; the heading is always fully revealed when you land
@@ -1499,10 +1446,13 @@ import Lenis from 'lenis';
     var EMAIL = 'priyank8445@gmail.com';
     var items = [
       { g: 'Go to', l: 'Work', h: 'SaarthiOS, since June 2026', ic: 'go', run: function () { jump('#now'); } },
-      { g: 'Go to', l: 'Projects', h: 'Built on my own time', ic: 'go', run: function () { jump('#projects'); } },
+      { g: 'Go to', l: 'Projects', h: 'Things I’ve built', ic: 'go', run: function () { jump('#projects'); } },
       { g: 'Go to', l: 'Open source', h: 'Kubeflow, a CNCF project', ic: 'go', run: function () { jump('#oss'); } },
       { g: 'Go to', l: 'Contact', h: 'UTC+5:30', ic: 'go', run: function () { jump('#contact'); } },
+      { g: 'Projects', l: 'Attendance Desk', h: 'Document agent', ic: 'sq', run: function () { jump('#attendance-desk', true); } },
+      { g: 'Projects', l: 'PoC Factory', h: '15 agents', ic: 'sq', run: function () { jump('#poc-factory', true); } },
       { g: 'Projects', l: 'Anchor', h: 'May 2026', ic: 'sq', run: function () { jump('#anchor', true); } },
+      { g: 'Projects', l: 'Odoo Connector Platform', h: 'ERP tools for agents', ic: 'sq', k: 'mcp erp', run: function () { jump('#odoo-connector', true); } },
       { g: 'Projects', l: 'RLM', h: 'May 2026', ic: 'sq', run: function () { jump('#rlm', true); } },
       { g: 'Projects', l: 'Hermes-BIO', h: 'April 2026', ic: 'sq', run: function () { jump('#hermes-bio', true); } },
       { g: 'Projects', l: 'Review Suite', h: 'August 2026', ic: 'sq', run: function () { jump('#review-suite', true); } },
@@ -2046,7 +1996,7 @@ import Lenis from 'lenis';
       nmChs.forEach(function (c) { c.getAnimations().forEach(function (a) { a.cancel(); }); c.style.visibility = 'hidden'; });
       var NS = 'http://www.w3.org/2000/svg', gv = document.createElementNS(NS, 'svg'), parts = [];
       gv.setAttribute('viewBox', '0 0 260 160'); gv.setAttribute('class', 'ld-graph');
-      var hub = [130, 82], spokes = [[34, 28, 'multi-agent'], [226, 24, 'ms graph'], [40, 138, 'bedrock'], [222, 134, 'python']];
+      var hub = [130, 82], spokes = [[34, 28, 'multi-agent'], [226, 24, 'ms graph'], [40, 138, 'vllm'], [222, 134, 'python']];
       spokes.forEach(function (sp, i) {
         var d0 = (380 + i * 220) * QQ;
         var ln = document.createElementNS(NS, 'path'); ln.setAttribute('d', 'M' + hub + 'L' + sp[0] + ' ' + sp[1]); ln.setAttribute('pathLength', '1'); gv.appendChild(ln);
@@ -2228,10 +2178,10 @@ import Lenis from 'lenis';
   var stackCards = [], stackOn = false, projVisible = false;
   function setupReveals() {
     if (reduce || !('IntersectionObserver' in window)) return;
-    var heads = $$('.sec h2, .slope-head h2');
+    var heads = $$('.sec h2');
     heads.forEach(function (h) { splitChars(h); h.classList.add('sc'); });
-    $$('.proj h3 a').forEach(function (a) { splitChars(a); a.parentElement.classList.add('sc'); });
-    $$('.sec, .slope').forEach(function (s) { s.classList.add('rule-fx'); });
+    $$('.proj h3 a, .proj h3 > span').forEach(function (a) { splitChars(a); a.parentElement.classList.add('sc'); });
+    $$('.sec').forEach(function (s) { s.classList.add('rule-fx'); });
     $$('.proj').forEach(function (p) { if (parseFloat(getComputedStyle(p).borderTopWidth) > 0) p.classList.add('rule-fx'); });
     $('.also').classList.add('rule-fx');
     // numbers that count up when their paragraph arrives
@@ -2249,7 +2199,7 @@ import Lenis from 'lenis';
         frag.appendChild(document.createTextNode(tn.data.slice(last))); tn.parentNode.replaceChild(frag, tn);
       });
     });
-    var paras = $$('.slope-head p, .proj .meta, .proj .body p, .also, #oss .prose p, #contact .prose');
+    var paras = $$('.proj .meta, .proj .body p, .also, #oss .prose p, #contact .prose');
     paras.forEach(function (p) { p.classList.add('rvp'); });
     $$('.proj').forEach(function (pj) {
       var m = pj.querySelector('.meta'); if (m) m.style.setProperty('--d', '160ms');
@@ -2322,7 +2272,7 @@ import Lenis from 'lenis';
       });
     });
     // Headings drift slightly against the text beside them, for depth.
-    var pHeads = $$('#now h2, #oss h2, #contact h2, .slope-head h2'), pVis = new Set();
+    var pHeads = $$('#now h2, #oss h2, #contact h2'), pVis = new Set();
     var io3 = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) pVis.add(en.target); else { pVis.delete(en.target); en.target.style.translate = ''; } }); });
     pHeads.forEach(function (h) { io3.observe(h); });
     var lastPh = -1;
@@ -2355,8 +2305,8 @@ import Lenis from 'lenis';
       {id:'rh',l:'Right Hand',w:1,to:'#now'},{id:'kmcp',l:'kubeflow/mcp-server',w:1,to:'#oss'},{id:'ksdk',l:'kubeflow/sdk',w:1,to:'#oss'},
       {id:'anc',l:'Anchor',w:1,to:'#anchor'},{id:'bio',l:'Hermes-BIO',w:1,to:'#hermes-bio'},{id:'rlm',l:'RLM',w:1,to:'#rlm'},
       {id:'ors',l:'Review Suite',w:1,to:'#review-suite'},{id:'cortex',l:'Cortex',w:1,to:'#cortex'},
-      {id:'agents',l:'multi-agent'},{id:'mcp',l:'MCP'},{id:'py',l:'python'},{id:'bed',l:'bedrock'},{id:'graph',l:'ms graph'},{id:'k8s',l:'kubernetes'},
-      {id:'ts',l:'typescript'},{id:'ft',l:'QLoRA'},{id:'otel',l:'opentelemetry'},{id:'gem',l:'gemini'},{id:'docker',l:'docker'},{id:'skills',l:'agent skills'},{id:'react',l:'react'}];
+      {id:'agents',l:'multi-agent'},{id:'mcp',l:'MCP'},{id:'py',l:'python'},{id:'bed',l:'vllm'},{id:'graph',l:'ms graph'},{id:'k8s',l:'kubernetes'},
+      {id:'ts',l:'typescript'},{id:'ft',l:'qwen'},{id:'otel',l:'opentelemetry'},{id:'gem',l:'gemini'},{id:'docker',l:'docker'},{id:'skills',l:'agent skills'},{id:'react',l:'react'}];
     var E = [['rh','agents'],['rh','bed'],['rh','graph'],['rh','py'],['kmcp','mcp'],['kmcp','k8s'],['kmcp','py'],['kmcp','otel'],['ksdk','k8s'],['ksdk','py'],
       ['anc','mcp'],['anc','ts'],['bio','agents'],['bio','mcp'],['bio','gem'],['bio','py'],['bio','react'],['rlm','ft'],['rlm','py'],['ors','skills'],['ors','py'],
       ['cortex','agents'],['cortex','docker'],['cortex','py'],['cortex','react']];
@@ -2537,279 +2487,6 @@ import Lenis from 'lenis';
     requestAnimationFrame(frame);
   })();
 
-  /* ---------- The timeline. Public repos by creation date (GitHub API, createdAt), plus milestones. ---------- */
-  var GH = 'https://github.com/priyank766/';
-  var marks = [
-    ['2025-06-20', 'Stock_LSTM_TIME-SERIES', 'An LSTM that forecasts stock prices from their history. A Jupyter notebook.'],
-    ['2025-06-30', 'BLOG_TO_PODCAST', 'Paste a blog URL, get a podcast episode back.'],
-    ['2025-07-02', 'GAN_IMPLEMENTATION', 'A generative adversarial network, built up from the idea in the paper.'],
-    ['2025-07-05', 'ArXiv_Research_Assistant', 'Finds arXiv papers and summarizes them, literature-review style.'],
-    ['2025-07-21', 'MULTILINGUAL_INVOICE_EXTRACTOR', 'Pulls the key fields out of invoices in any language.'],
-    ['2025-07-30', 'YT_TRANSCRIBER', 'Summarizes YouTube videos from their transcripts.'],
-    ['2025-08-01', 'Multimodel_RAG', 'Multimodal RAG over veterinary documents about dog health.'],
-    ['2025-08-04', 'RAG-vs-Fine-Tuning', 'RAG and fine-tuning, compared on the same company data.'],
-    ['2025-08-07', 'Algo-Trading-System', 'Technical indicators plus an ML model, logging signals to Google Sheets.'],
-    ['2025-08-12', 'FrontFrEND', 'Reads frontend code, suggests UI fixes, and opens the pull request.'],
-    ['2025-08-19', 'TalentScout', 'A chatbot for first-round candidate screening.'],
-    ['2025-08-31', 'Different-Types_of_RAG', 'One PDF, several RAG techniques, side by side.'],
-    ['2025-09-10', 'Browser_Agent_MCP', 'A browser automation agent on Playwright and MCP.'],
-    ['2025-09-13', 'WonderPLAN_Traveller', 'Trip planning with Google ADK and the A2A protocol.'],
-    ['2025-10-13', 'DFD-Research', 'Deepfake detection with domain-adversarial training.'],
-    ['2025-11-14', 'AEO', 'Agent Engine Optimization.'],
-    ['2026-01-02', 'Prompt-Evals', 'Evaluating and improving prompts for finance and banking.'],
-    ['2026-01-02', 'Fashion-Trend-Monitor', 'Reading fashion trends from trending social hashtags.'],
-    ['2026-01-02', 'ConvAI', 'A conversational agent with multilingual support.'],
-    ['2026-02-17', 'BioAgent-ALPHAFOLD', 'Ask in plain language; it fetches protein structures, finds pockets, runs docking and writes the report.'],
-    ['2026-02-22', null, 'My first pull request to Kubeflow, in kubeflow/sdk.', { ev: 'First Kubeflow PR', href: 'https://github.com/kubeflow/sdk' }],
-    ['2026-03-02', 'Cortex', 'An agent workspace that works inside a real project folder.', { big: 1, href: '#cortex' }],
-    ['2026-03-14', 'RLM', 'Recursive Language Models, reproduced on a 6 GB laptop GPU.', { big: 1, href: '#rlm' }],
-    ['2026-04-12', 'CADai', 'Natural-language control of a 3D CAD scene.'],
-    ['2026-04-30', 'Hermes-BIO', 'An agentic harness for drug-discovery research.', { big: 1, href: '#hermes-bio' }],
-    ['2026-05-06', 'anchor', 'Cross-agent memory for AI coding agents. Local-first.', { big: 1, href: '#anchor', title: 'Anchor' }],
-    ['2026-06-01', null, 'Joined SaarthiOS as an AI product engineer and started on Right Hand.', { ev: 'Joined SaarthiOS', when: 'June 2026', href: '#now' }],
-    ['2026-08-03', 'OpenSource-SKILL', 'Review Suite: eight agent skills for reviewing pull requests like a maintainer.', { big: 1, href: '#review-suite', title: 'Review Suite' }],
-    ['2026-08-10', null, 'Became a member of the Kubeflow organization.', { ev: 'Kubeflow member', href: '#oss' }],
-    ['2026-09-07', 'op04-judge', 'Judges whether an agent run left things in the state the request implied. 150 boosted trees, no runtime dependencies.'],
-    ['2026-09-30', null, 'Became a Code Reviewer for Kubeflow’s MCP server.', { ev: 'Kubeflow Code Reviewer', href: 'https://github.com/kubeflow/mcp-server/pull/288' }],
-    ['now', null, 'Shipping Right Hand at SaarthiOS, and reviewing code for Kubeflow’s MCP server.', { ev: 'Today', now: 1, href: '#now' }]
-  ];
-  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  var DAY = 864e5, today = new Date();
-  var tToday = Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate());
-  var t0 = Date.UTC(2025, 5, 1);
-  var t1 = Math.max(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() + 1, 1), Date.UTC(2026, 9, 1));
-  function parse(d) { if (d === 'now') return tToday; var p = d.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
-  function fmtDate(it) {
-    if (it.o.now) { var n = new Date(); return MONTHS[n.getMonth()] + ' ' + n.getDate() + ', ' + n.getFullYear(); }
-    if (it.o.when) return it.o.when;
-    var d = new Date(it.t); return MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear();
-  }
-  var items = marks.map(function (m, i) {
-    var o = m[3] || {};
-    return { i: i, t: parse(m[0]), repo: m[1], o: o, desc: m[2], title: o.title || m[1] || o.ev, href: o.href || (m[1] ? GH + m[1] : null), els: [] };
-  });
-
-  var tl = $('#tl'), band = $('#band'), elDate = $('#tl-date'), elName = $('#tl-name'), elDesc = $('#tl-desc'), elGo = $('#tl-go'), hint = $('#tl-hint');
-  band.setAttribute('aria-valuemax', String(items.length - 1));
-  var list = $('#tl-list');
-  items.forEach(function (it) {
-    var li = document.createElement('li'), a = document.createElement('a');
-    a.href = it.href || '#'; a.tabIndex = -1; if (it.href) { a.target = '_blank'; a.rel = 'noopener'; } a.textContent = fmtDate(it) + ': ' + it.title + '. ' + it.desc;
-    li.appendChild(a); list.appendChild(li);
-  });
-
-  var scrubbing = window.innerWidth >= 760 && !reduce, scrubP = 0;
-  var mode = null, cur = -1, played = false, playing = false, timer = null, SVGNS = 'http://www.w3.org/2000/svg';
-  function el(tag, cls, parent) { var e = document.createElement(tag); if (cls) e.className = cls; (parent || band).appendChild(e); return e; }
-  function dodge(ps, s, max) {
-    var out = ps.slice();
-    for (var i = 1; i < out.length; i++) out[i] = Math.max(out[i], out[i - 1] + s);
-    if (max != null && out[out.length - 1] > max) { out[out.length - 1] = max; for (var j = out.length - 2; j >= 0; j--) out[j] = Math.min(out[j], out[j + 1] - s); }
-    return out;
-  }
-
-  function render() {
-    mode = window.innerWidth >= 760 ? 'h' : 'v';
-    band.innerHTML = '';
-    items.forEach(function (it) { it.els = []; });
-    band.className = 'band ' + mode + (mode === 'h' && scrubbing && scrubP < 1 ? ' pre' : '');
-    var W = band.clientWidth, svg = document.createElementNS(SVGNS, 'svg');
-    band.appendChild(svg);
-    function path(d, it) { var p = document.createElementNS(SVGNS, 'path'); p.setAttribute('d', d); svg.appendChild(p); it.els.push(p); }
-    var repos = items.filter(function (it) { return it.repo; }), evs = items.filter(function (it) { return !it.repo; });
-
-    if (mode === 'h') {
-      hint.textContent = 'Point at a name to see what it is. Click to open it.';
-      var pad = 10, X = function (t) { return pad + (t - t0) / (t1 - t0) * (W - 2 * pad); }, maxH = 0;
-      repos.forEach(function (it) { var n = el('div', 'nm' + (it.o.big ? ' big' : '')); n.textContent = it.repo; n.setAttribute('aria-hidden', 'true'); it.nm = n; it.els.push(n); maxH = Math.max(maxH, n.offsetHeight); });
-      var axisY = maxH + 26, xs = dodge(repos.map(function (it) { return X(it.t); }), 15.5, W - 8);
-      repos.forEach(function (it, k) {
-        var x = X(it.t), px = xs[k], n = it.nm; it.px = px;
-        n.style.left = (px - n.offsetWidth / 2) + 'px'; n.style.top = (axisY - 18 - n.offsetHeight) + 'px';
-        var tk = el('div', 'tk it' + (it.o.big ? ' big' : '')); tk.style.cssText = 'left:' + (x - .5) + 'px;top:' + (axisY - 8) + 'px;width:1px;height:8px'; it.els.push(tk);
-        if (Math.abs(px - x) > .5) path('M' + px + ' ' + (axisY - 18) + ' L' + x + ' ' + (axisY - 8), it);
-      });
-      var ax = el('div', 'axis'); ax.style.cssText = 'left:0;right:0;top:' + axisY + 'px;height:1px';
-      var lastX = -99;
-      for (var y = 2025, m = 5; ; m++) {
-        if (m > 11) { m = 0; y++; }
-        var tm = Date.UTC(y, m, 1); if (tm >= t1) break;
-        var isYr = m === 0 || (y === 2025 && m === 5), lab = el('div', 'mo' + (isYr ? ' yr' : ''));
-        lab.textContent = isYr ? (MONTHS[m] + ' ' + y) : MONTHS[m];
-        var lx = X(tm); lab.style.left = lx + 'px'; lab.style.top = (axisY + 9) + 'px';
-        if (lx < lastX + 8) lab.remove(); else lastX = lx + lab.offsetWidth;
-        var mt = el('div', 'tk'); mt.style.cssText = 'left:' + lx + 'px;top:' + axisY + 'px;width:1px;height:5px';
-      }
-      var rows = [[], [], []], used = 1;
-      evs.forEach(function (it) {
-        var x = X(it.t); it.px = x;
-        var d = el('div', 'dot' + (it.o.now ? '' : ' solid')); d.style.left = (x - 3.5) + 'px'; d.style.top = (axisY - 3.5) + 'px'; it.els.push(d);
-        var s = el('div', 'ms'); s.innerHTML = it.title + '<small>' + fmtDate(it).replace('June', 'Jun') + '</small>';
-        var right = x > W * 0.72;
-        if (right) { s.classList.add('right'); s.style.right = (W - x) + 'px'; } else s.style.left = x + 'px';
-        var w = s.offsetWidth, a = right ? x - w : x, b = right ? x : x + w, r = 0;
-        while (r < 2 && rows[r].some(function (iv) { return a < iv[1] + 14 && b > iv[0] - 14; })) r++;
-        rows[r].push([a, b]); used = Math.max(used, r + 1);
-        var tp = axisY + 40 + r * 40; s.style.top = tp + 'px'; it.els.push(s);
-        path('M' + x + ' ' + (axisY + 4) + ' L' + x + ' ' + (tp + s.offsetHeight), it); svg.lastChild.style.stroke = 'var(--ink-2)';
-      });
-      band.style.height = (axisY + 40 + used * 40 + 4) + 'px';
-      svg.setAttribute('width', W); svg.setAttribute('height', axisY + 130);
-    } else {
-      hint.textContent = 'Scroll through it. The card at the top follows you. Tap a name to pick it.';
-      var axisX = 54, perDay = 2.4, top0 = 10, Y = function (t) { return top0 + (t - t0) / DAY * perDay; };
-      var ys = dodge(items.map(function (it) { return Y(it.t); }), 18.5, null), nameX = axisX + 34;
-      items.forEach(function (it, k) {
-        var yy = Y(it.t), py = ys[k]; it.py = py;
-        if (it.repo) {
-          var n = el('div', 'nm' + (it.o.big ? ' big' : '')); n.textContent = it.repo; n.setAttribute('aria-hidden', 'true');
-          n.style.left = nameX + 'px'; n.style.top = (py - 10) + 'px'; n.style.maxWidth = (W - nameX) + 'px'; n.style.overflow = 'hidden'; n.style.textOverflow = 'ellipsis';
-          it.els.push(n); it.nm = n;
-          var tk = el('div', 'tk' + (it.o.big ? ' big' : '')); tk.style.cssText = 'left:' + axisX + 'px;top:' + (yy - .5) + 'px;width:8px;height:1px'; it.els.push(tk);
-        } else {
-          var d = el('div', 'dot' + (it.o.now ? '' : ' solid')); d.style.left = (axisX - 3.5) + 'px'; d.style.top = (yy - 3.5) + 'px'; it.els.push(d);
-          var s = el('div', 'ms'); s.innerHTML = it.title + '<small>' + fmtDate(it).replace('June', 'Jun') + '</small>';
-          s.style.left = nameX + 'px'; s.style.top = (py - 10) + 'px'; it.els.push(s); it.nm = s;
-        }
-        path('M' + (axisX + 8) + ' ' + yy + ' C' + (axisX + 20) + ' ' + yy + ' ' + (nameX - 16) + ' ' + py + ' ' + (nameX - 5) + ' ' + py, it);
-      });
-      var H = Math.max(Y(t1), ys[ys.length - 1] + 16);
-      var ax2 = el('div', 'axis'); ax2.style.cssText = 'left:' + axisX + 'px;top:0;width:1px;height:' + Y(t1) + 'px';
-      for (var y2 = 2025, m2 = 5; ; m2++) {
-        if (m2 > 11) { m2 = 0; y2++; }
-        var tm2 = Date.UTC(y2, m2, 1); if (tm2 >= t1) break;
-        var isYr2 = m2 === 0 || (y2 === 2025 && m2 === 5), l2 = el('div', 'mo' + (isYr2 ? ' yr' : ''));
-        l2.innerHTML = isYr2 ? (MONTHS[m2] + '<br>' + y2) : MONTHS[m2];
-        l2.style.right = (W - axisX + 10) + 'px'; l2.style.top = (Y(tm2) - 7) + 'px'; l2.style.textAlign = 'right'; l2.style.lineHeight = '14px';
-        var mt2 = el('div', 'tk'); mt2.style.cssText = 'left:' + (axisX - 5) + 'px;top:' + Y(tm2) + 'px;width:5px;height:1px';
-      }
-      band.style.height = H + 'px';
-      svg.setAttribute('width', W); svg.setAttribute('height', H);
-      if (!reduce) {
-        band.classList.add('vs');
-        vAxis = ax2; vAxisH = Y(t1);
-        vMos = [].slice.call(band.querySelectorAll('.mo')).concat([].slice.call(band.querySelectorAll('.tk:not(.big)')).filter(function (t) { return items.every(function (it) { return it.els.indexOf(t) < 0; }); }));
-        vMos.forEach(function (m) { m._y = parseFloat(m.style.top) || 0; m._v = undefined; });
-        items.forEach(function (it) { it._v = undefined; });
-      }
-    }
-    items.forEach(function (it) { it.els.forEach(function (e) { if (e.addEventListener && e.tagName !== 'path') e.addEventListener('click', function () { onPick(it); }); }); });
-    var keep = cur; cur = -1; select(keep < 0 ? 0 : keep);
-    if (mode === 'v') requestAnimationFrame(vscrub);
-  }
-
-  function select(i) {
-    i = Math.max(0, Math.min(items.length - 1, i));
-    if (i === cur) return;
-    var prev = cur;
-    if (cur >= 0) items[cur].els.forEach(function (e) { e.classList.remove('on'); });
-    cur = i;
-    var it = items[i];
-    it.els.forEach(function (e) { e.classList.add('on'); });
-    elDate.textContent = fmtDate(it); elName.textContent = it.title; elDesc.textContent = it.desc;
-    if (!reduce && prev >= 0) {
-      var dir = i > prev ? 1 : -1;
-      [elDate, elName, elDesc].forEach(function (e, j) { e.animate({ transform: ['translateY(' + (dir * 16) + 'px)', 'none'], opacity: [0, 1] }, { duration: 380, delay: j * 35, easing: EO, fill: 'backwards' }); });
-    }
-    if (it.href) { elGo.hidden = false; elGo.href = it.href; elGo.textContent = it.href.charAt(0) === '#' ? 'More on this below' : (it.repo ? 'Open on GitHub' : 'Open'); }
-    else elGo.hidden = true;
-    band.setAttribute('aria-valuenow', String(i));
-    band.setAttribute('aria-valuetext', fmtDate(it) + ': ' + it.title + '. ' + it.desc);
-  }
-  function go(it) {
-    if (!it.href) return;
-    if (it.href.charAt(0) === '#') { var t = $(it.href); if (t) scrollToEl(t, { center: t.classList.contains('proj') }); history.replaceState(null, '', it.href); }
-    else window.open(it.href, '_blank', 'noopener');
-  }
-  function onPick(it) { select(it.i); if (mode === 'h') go(it); }
-  function nearestX(clientX) {
-    var r = band.getBoundingClientRect(), x = clientX - r.left, best = 0, bd = Infinity;
-    items.forEach(function (it, k) { var d = Math.abs(it.px - x); if (d < bd) { bd = d; best = k; } });
-    return best;
-  }
-  band.addEventListener('pointermove', function (e) { if (mode !== 'h' || e.pointerType !== 'mouse') return; if (band.classList.contains('pre')) return; select(nearestX(e.clientX)); });
-  band.addEventListener('keydown', function (e) {
-    var k = e.key, n = cur;
-    if (k === 'ArrowRight' || k === 'ArrowDown') n = cur + 1;
-    else if (k === 'ArrowLeft' || k === 'ArrowUp') n = cur - 1;
-    else if (k === 'Home') n = 0;
-    else if (k === 'End') n = items.length - 1;
-    else if (k === 'Enter') { go(items[cur]); return; }
-    else return;
-    e.preventDefault(); select(n);
-  });
-  var ticking = false;
-  function vscrub() {
-    var br = band.getBoundingClientRect(); if (br.bottom < -200 || br.top > window.innerHeight + 200) return;
-    if (reduce) {
-      var probe = tl.querySelector('.tl-card').getBoundingClientRect().bottom + 36 - br.top, best = 0, bd = Infinity;
-      items.forEach(function (it, k) { var d = Math.abs(it.py - probe); if (d < bd) { bd = d; best = k; } });
-      select(best); return;
-    }
-    // names stand up as they cross 70% of the screen; scrolling back lays them down again
-    var line = window.innerHeight * .7 - br.top, newest = 0;
-    items.forEach(function (it, k) {
-      var on = it.py <= line; if (on) newest = k;
-      if (it._v !== on) { it._v = on; it.els.forEach(function (e) { e.classList.toggle('off', !on); }); }
-    });
-    vMos.forEach(function (m) { var on = m._y <= line; if (m._v !== on) { m._v = on; m.classList.toggle('off', !on); } });
-    if (vAxis) vAxis.style.transform = 'scaleY(' + clamp(line / vAxisH, 0, 1).toFixed(4) + ')';
-    select(newest);
-  }
-  var vMos = [], vAxis = null, vAxisH = 1;
-  window.addEventListener('scroll', function () {
-    if (mode !== 'v' || ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { ticking = false; vscrub(); });
-  }, { passive: true });
-  function stopPlay() {
-    if (timer) { clearTimeout(timer); timer = null; }
-    playing = false; played = true; band.classList.remove('pre');
-    items.forEach(function (it) { it.els.forEach(function (e) { if (e.style) { e.style.opacity = ''; e.style.transform = ''; } }); });
-  }
-  function play() {
-    if (reduce || mode !== 'h') { stopPlay(); if (mode === 'h') select(items.length - 1); return; }
-    playing = true; var i = 0;
-    (function step() {
-      if (!playing) return;
-      var it = items[i];
-      it.els.forEach(function (e) { e.style.opacity = '1'; if (e.classList.contains('nm')) e.style.transform = 'rotate(180deg)'; });
-      select(i); i++;
-      if (i < items.length) timer = setTimeout(step, i < 20 ? 65 : 140); else { timer = null; setTimeout(stopPlay, 450); }
-    })();
-  }
-  // Keep the heading true as time passes: whole months since the oldest public repo.
-  (function () {
-    var w = ['Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen','Twenty','Twenty-one','Twenty-two','Twenty-three','Twenty-four'];
-    var a = new Date(Date.UTC(2025, 5, 20)), n = today;
-    var m = (n.getUTCFullYear() - a.getUTCFullYear()) * 12 + n.getUTCMonth() - a.getUTCMonth() - (n.getUTCDate() < a.getUTCDate() ? 1 : 0);
-    if (w[m - 12]) $('#span-word').textContent = w[m - 12];
-  })();
-
-  render();
-  var rw = window.innerWidth, rt;
-  window.addEventListener('resize', function () { if (window.innerWidth === rw) return; rw = window.innerWidth; clearTimeout(rt); rt = setTimeout(function () { if (playing) stopPlay(); render(); lastIdx = -1; scrub(); }, 120); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!playing) { render(); lastIdx = -1; scrub(); } });
-  // Scroll drives the timeline both ways: down stands the names up in order, up lays them back down.
-  // Once it's fully revealed, pointing at names takes over the selection.
-  var slope = document.getElementById('slope'), lastIdx = -1;
-  if (!scrubbing) { slope.classList.remove('scrub'); stopPlay(); select(mode === 'h' ? items.length - 1 : 0); }
-  function scrub() {
-    if (!scrubbing) return;
-    if (mode !== 'h') { if (band.classList.contains('pre')) band.classList.remove('pre'); return; }
-    var r = slope.getBoundingClientRect(), span = r.height - window.innerHeight;
-    var p = Math.max(0, Math.min(1, -r.top / (span > 0 ? span : 1)));
-    scrubP = p;
-    var idx = Math.round(p * (items.length - 1)), full = p >= 1;
-    band.classList.toggle('pre', !full);
-    if (idx !== lastIdx || full) {
-      items.forEach(function (it, k) { it.els.forEach(function (e) { if (!e.style) return; var on = full || k <= idx; e.style.opacity = on ? '1' : ''; if (e.classList.contains('nm')) e.style.transform = on ? 'rotate(180deg)' : ''; }); });
-      if (!full && r.top < window.innerHeight && r.bottom > 0) select(idx);
-      lastIdx = full ? -1 : idx;
-    }
-  }
-  window.addEventListener('scroll', function () { requestAnimationFrame(scrub); }, { passive: true });
-  scrub();
   /* ---------- Reveals start once the cover is gone; measurements settle after fonts ---------- */
   // Reveal states are set now, under the cover; they start playing once it lifts.
   try { setupReveals(); } catch (e) { console.error(e); $$('.sc, .rvp, .rv, .rule-fx, .rule-b').forEach(function (e) { e.classList.add('in', 'done'); }); }
