@@ -98,7 +98,7 @@ html:is(:not(.js), .plain-colors) :is(.opening, .work, .chapter, .finale) {
   }
   .entered:not(.settled) :is(.statement, .index) { --late: .18s; }
   .entered:not(.settled) .name > span { padding-right: .12em; margin-right: -.12em; }
-  .entered:not(.settled) :is(.index b, .topbar nav a) { text-decoration: none; }
+  .entered:not(.settled) :is(.index b, .topbar nav a) { text-decoration-line: none; }
 }
 /* --x is how far each block sits from the left, so the light lines up across all of them. */
 @keyframes light { from { background-position: calc(-182vw - var(--x, 0px)) 0; } to { background-position: calc(0px - var(--x, 0px)) 0; } }
