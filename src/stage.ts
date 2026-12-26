@@ -173,7 +173,8 @@ export class Stage {
       zoom: 1,
       pulse: this.pulseLevel,
       reveal: still ? 1 : easeOut((now - (this.born || now)) / this.entrance),
-      time: this.time,
+      // On a phone the light drifts back and forth through its best shapes, so it is never too big or too small.
+      time: innerWidth <= 760 ? 27.5 - 7.5 * Math.cos((this.time - 3.2) / 7.5) : this.time,
       calm: this.calmAreas(vh),
     };
   }
@@ -189,11 +190,15 @@ export class Stage {
       if (level < 0.01) continue;
       // Text near the edge of the page keeps the light calm all the way out.
       const left = r.left < vw * 0.09 ? -vw * 0.3 : r.left;
-      const right = r.right > vw * 0.92 ? vw * 1.3 : r.right;
+      // On a phone the calm runs from the big name down to the words below it and out to both edges,
+      // so the light above is one shape.
+      const big = vw <= 760 && node.parentElement?.classList.contains('name') ? clamp((r.height - 30) / 110) : 0;
+      const right = r.right > vw * 0.92 ? vw * 1.3 : mix(r.right, vw * 1.3, big);
+      const bottom = r.bottom + big * 90;
       // On a phone the line under a title is close, so the gap between them stays calm too.
       const below = tight && vw <= 760 && r.height > 40 ? 64 : 0;
-      const half = Math.max(1, (r.height + below) / 2 - (tight ? 8 : 0));
-      areas.push([(left + right) / 2, r.top + (r.height + below) / 2, Math.max(1, (right - left) / 2 - (tight ? 8 : 0)), tight ? -half : half, level]);
+      const half = Math.max(1, (bottom - r.top + below) / 2 - (tight ? 8 : 0));
+      areas.push([(left + right) / 2, (r.top + bottom + below) / 2, Math.max(1, (right - left) / 2 - (tight ? 8 : 0)), tight ? -half : half, level]);
       if (areas.length === MAX_CALM) break;
     }
     return areas;

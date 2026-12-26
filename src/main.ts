@@ -54,6 +54,7 @@ const topOf = (node: HTMLElement): number => node.getBoundingClientRect().top + 
 
 /* ---------- The first screen: the name goes to the corner ---------- */
 
+const nameBox = one('.name');
 const nameText = one('.name > span');
 const brand = one('.brand');
 const openingRest = all('.statement, .index');
@@ -63,7 +64,9 @@ function scrub(): void {
   const vh = innerHeight;
   const y = scrollY;
 
-  const land = clamp(y / (vh * 0.62));
+  // On a phone the words follow close behind the name, so it moves up with the page and only shrinks.
+  const phone = innerWidth <= 760;
+  const land = clamp(y / (phone ? Math.max(80, nameBox.offsetTop - brand.offsetTop) : vh * 0.62));
   html.classList.toggle('landed', land >= 1);
   nameText.style.visibility = land >= 1 ? 'hidden' : '';
   if (land < 1) {
@@ -75,7 +78,7 @@ function scrub(): void {
     const startTop = from.top + y;
     const left = mix(from.left, to.left, e);
     const k = mix(1, to.width / from.width, 1 - (1 - e) ** 1.7);
-    const top = mix(startTop, to.top + to.height / 2 - (from.height * (to.width / from.width)) / 2, e);
+    const top = mix(startTop, to.top + to.height / 2 - (from.height * (to.width / from.width)) / 2, phone ? land : e);
     nameText.style.transform = `translate(${left - from.left}px, ${top - from.top}px) scale(${k})`;
   }
 

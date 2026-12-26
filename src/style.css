@@ -190,7 +190,8 @@ html:is(:not(.js), .plain-colors) :is(.opening, .work, .chapter, .finale) {
   .topbar nav { flex-wrap: wrap; gap: 0 18px; font-size: 25px; letter-spacing: -.02em; }
   .brand { font-size: 17px; }
   .brand .line { display: block; }
-  .opening { padding: 82px var(--edge) 26px; gap: 27svh; }
+  /* The light has the top to itself. */
+  .opening { padding: 29svh var(--edge) 26px; justify-content: flex-start; gap: 38px; }
   .name { font-size: 24.5vw; }
   .opening-foot { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .opening-foot > * { grid-column: 1; }
