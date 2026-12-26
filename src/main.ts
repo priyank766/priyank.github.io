@@ -344,6 +344,7 @@ function arrive(): void {
 if (back) {
   // Coming back: stand in the same place before anything is shown, and skip the entrance.
   stage.skipEntrance();
+  html.classList.add('settled');
   arrive();
   const show = (): void => {
     if (!html.classList.contains('returning')) return;
@@ -351,19 +352,24 @@ if (back) {
     html.classList.remove('returning');
     places.focus(back);
   };
-  void document.fonts.load("1em 'Mona Sans Variable'").then(show, show);
+  void document.fonts.load("1em 'Bricolage Grotesque Variable'").then(show, show);
   setTimeout(show, 500);
 } else arrive();
 mark();
 
+const plain = (): void => {
+  html.classList.remove('lit');
+  html.classList.add('plain-colors');
+};
 const scenes = new Scenes(all('.scene'), back !== null);
 try {
   const field = new Field(one<HTMLCanvasElement>('#field'));
   stage.attach(field);
 } catch (error) {
+  html.classList.add('plain-colors');
   console.info('Showing the page without the moving field.', error);
 }
-one('#field').addEventListener('webglcontextlost', () => html.classList.remove('lit'));
+one('#field').addEventListener('webglcontextlost', plain);
 
 let lastFrame = performance.now();
 function loop(now: number): void {
@@ -375,7 +381,7 @@ function loop(now: number): void {
   try {
     stage.tick(now);
   } catch (error) {
-    html.classList.remove('lit');
+    plain();
     console.info('The field stopped, the page carries on without it.', error);
     return;
   }

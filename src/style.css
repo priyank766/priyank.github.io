@@ -1,11 +1,15 @@
-@import '@fontsource-variable/mona-sans/wdth.css';
+/* block, not swap: the page never shows in another font first. */
+@font-face { font-family: 'Bricolage Grotesque Variable'; font-weight: 200 800; font-display: block; src: url('../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-ext-opsz-normal.woff2') format('woff2'); unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+14A-14D, U+150-151, U+154-15B, U+15E-161, U+164-165, U+168-17E, U+1A0-1A1, U+1AF-1B0, U+1CD-1CE, U+218-21B, U+237, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A4, U+20A6, U+20A8-20A9, U+20AB, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BC-20BF, U+2113; }
+@font-face { font-family: 'Bricolage Grotesque Variable'; font-weight: 200 800; font-display: block; src: url('../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-extra-opsz-normal.woff2') format('woff2'); unicode-range: U+2D8-2D9, U+2DB, U+302, U+306-307, U+30A-30C, U+312, U+31B, U+326-328, U+3C0, U+E3F, U+2000-2001, U+2003-2008, U+200A, U+2016, U+2021, U+202F-2030, U+2070, U+2074-2079, U+2080-2089, U+2116, U+2126, U+212E, U+2153-2154, U+215B-215E, U+2190, U+2192, U+2202, U+2205-2206, U+220F, U+2211, U+221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+27E8-27E9; }
+@font-face { font-family: 'Bricolage Grotesque Variable'; font-weight: 200 800; font-display: block; src: url('../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2') format('woff2'); unicode-range: U+20-7E, U+A0-A3, U+A5-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: 'Host Grotesk Variable'; font-weight: 300 800; font-display: block; src: url('../node_modules/@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2') format('woff2'); unicode-range: U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root { --spark: #4d7dff; --edge: clamp(20px, 4.2vw, 72px); --out: cubic-bezier(.16, 1, .3, 1); }
 html { scrollbar-width: none; -webkit-text-size-adjust: 100%; background: #650913; }
 html::-webkit-scrollbar { display: none; }
 body {
-  font-family: 'Mona Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  font-family: 'Bricolage Grotesque Variable', 'Segoe UI', system-ui, sans-serif;
   font-size: 18px; line-height: 1.55; font-weight: 420; color: var(--ink);
   -webkit-font-smoothing: antialiased; overflow-x: clip;
 }
@@ -24,16 +28,16 @@ code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-siz
 #field { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s; pointer-events: none; }
 .lit #field { opacity: 1; }
 [data-field] { color: var(--ink); }
-/* Without the field each section carries a plain version of its colours. */
-.opening, .work, .chapter, .finale {
+/* If the field can't run, each section carries a plain version of its colours. */
+:is(.opening, .work, .chapter, .finale) { position: relative; }
+html:is(:not(.js), .plain-colors) :is(.opening, .work, .chapter, .finale) {
   background: radial-gradient(90vw 70vh at 92% 12%, var(--hot), var(--mid) 45%, transparent 75%) no-repeat, var(--ground);
-  position: relative;
 }
-.lit :is(.opening, .work, .chapter, .finale) { background: none; }
 
 /* Type */
+.name, .brand { font-family: 'Host Grotesk Variable', 'Segoe UI', system-ui, sans-serif; }
 .name { font-weight: 560; letter-spacing: -.045em; line-height: .88; text-wrap: nowrap; }
-.title { font-size: clamp(46px, 5.4vw, 98px); font-weight: 560; letter-spacing: -.045em; line-height: .92; margin-left: -.05em; }
+.title { font-size: clamp(46px, 5.4vw, 98px); font-weight: 560; letter-spacing: -.05em; line-height: .92; margin-left: -.05em; }
 .title .line { display: block; }
 .title > span { transform-origin: 0 0; }
 .headline { font-size: clamp(22px, 1.95vw, 34px); line-height: 1.18; letter-spacing: -.02em; font-weight: 500; text-wrap: balance; }
@@ -58,14 +62,14 @@ code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-siz
 .topbar a { text-decoration: none; padding: 8px 0; }
 .topbar a:hover { text-decoration: underline; }
 .topbar nav { display: flex; gap: 30px; }
-.brand { font-stretch: 112%; font-weight: 560; font-size: 22px; letter-spacing: -.045em; line-height: .88; }
+.brand { font-weight: 560; font-size: 22px; letter-spacing: -.045em; line-height: .88; }
 .js .brand { visibility: hidden; }
 .js.landed .brand { visibility: visible; }
 .wide-only { white-space: pre; }
 
 /* First screen */
 .opening { min-height: 100svh; padding: 88px var(--edge) 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 60px; }
-.name { font-size: min(13.4vw, 23svh); font-stretch: 112%; margin-left: -.05em; }
+.name { font-size: min(13.4vw, 23svh); margin-left: -.05em; }
 .name > span { display: inline-block; transform-origin: 0 0; }
 .name .line { display: block; }
 .opening-foot { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; align-items: end; }
@@ -75,12 +79,29 @@ code { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-siz
 .index { grid-column: 6 / 13; display: grid; gap: 16px; }
 .index section { display: grid; grid-template-columns: 8.2rem 1fr; gap: 16px; }
 .index h2 { font-size: 19px; line-height: 1.25; letter-spacing: -.045em; font-weight: 560; padding-top: 3px; }
-.index a { display: grid; grid-template-columns: minmax(0, 13.5rem) minmax(0, 1fr); gap: 16px; align-items: baseline; text-decoration: none; padding: 3px 0; transition: opacity .3s; }
+.index a { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 16px; align-items: baseline; text-decoration: none; padding: 3px 0; transition: opacity .3s; }
 .index b { font-size: 19px; line-height: 1.25; font-weight: 560; letter-spacing: -.045em; white-space: nowrap; }
 .index span { font-size: 15.5px; line-height: 1.3; }
 .index:hover a:not(:hover) { opacity: .78; }
 .index b { text-decoration: underline transparent 2px; text-underline-offset: .22em; transition: text-decoration-color .25s; }
 .index a:is(:hover, :focus-visible) b { text-decoration-color: currentColor; }
+
+/* First visit: nothing shows until the fonts are here, then one light in the colours of the
+   first screen crosses all of its words and leaves them lit. */
+.js:not(.entered) :is(.opening > *, .topbar nav) { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .entered:not(.settled) :is(.name > span, .statement, .index, .topbar nav) {
+    -webkit-text-fill-color: transparent; -webkit-background-clip: text; background-clip: text;
+    background-image: linear-gradient(100deg, var(--ink) 0 41%, #ffd29a 43.5%, #ff9a3d 46%, #ff7d29 48.5%, #fe6423 51%, #f6431c 53.5%, rgb(246 67 28 / .5) 56.5%, rgb(246 67 28 / 0) 60.5%);
+    background-repeat: no-repeat; background-size: 300vw 100%;
+    animation: light 1.9s var(--late, 0s) cubic-bezier(.4, .1, .3, 1) both;
+  }
+  .entered:not(.settled) :is(.statement, .index) { --late: .18s; }
+  .entered:not(.settled) .name > span { padding-right: .12em; margin-right: -.12em; }
+  .entered:not(.settled) :is(.index b, .topbar nav a) { text-decoration: none; }
+}
+/* --x is how far each block sits from the left, so the light lines up across all of them. */
+@keyframes light { from { background-position: calc(-182vw - var(--x, 0px)) 0; } to { background-position: calc(0px - var(--x, 0px)) 0; } }
 
 /* One part, one screen: words on one side, the drawing on the other. They change sides every time. */
 .work, .chapter {

@@ -35,6 +35,21 @@
   </head>
   <body data-field="opening">
     <!--page-->
+    <script>
+      // Start once the font is here. If it is very late, start anyway.
+      (function () {
+        var html = document.documentElement, enter = function () {
+          if (html.classList.contains('entered')) return;
+          document.querySelectorAll('.name > span, .statement, .index, .topbar nav').forEach(function (node) {
+            node.style.setProperty('--x', node.getBoundingClientRect().left + 'px');
+          });
+          html.classList.add('entered');
+          setTimeout(function () { html.classList.add('settled'); }, 2150);
+        };
+        Promise.all(['Host Grotesk', 'Bricolage Grotesque'].map(function (name) { return document.fonts.load("560 1em '" + name + " Variable'"); })).then(enter, enter);
+        setTimeout(enter, 2500);
+      })();
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
