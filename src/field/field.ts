@@ -28,6 +28,10 @@ export interface Frame {
   pulse: number;
   reveal: number;
   time: number;
+  /** The still ribs of light on the last screen: foot, height, strength. */
+  art: readonly [number, number, number];
+  /** Their four colours, from deep to bright, as OKLab. */
+  inks: Float32Array;
   /** Text areas as [centre x, centre y, half width, half height, strength] in CSS pixels.
    * A negative half height asks for a tighter edge. */
   calm: readonly (readonly [number, number, number, number, number])[];
@@ -163,6 +167,8 @@ export class Field {
     gl.uniform1f(at('uMixC'), c ? frame.mixC : 0);
     gl.uniform1f(at('uQuiet'), frame.quiet);
     gl.uniform1f(at('uReveal'), frame.reveal);
+    gl.uniform3f(at('uArt'), ...frame.art);
+    gl.uniform3fv(at('uInks'), frame.inks);
     const count = Math.min(frame.calm.length, MAX_CALM);
     frame.calm.slice(0, count).forEach(([x, y, w, h, level], i) => {
       this.calm.set([x, y, w, h], i * 4);

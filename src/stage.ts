@@ -1,7 +1,7 @@
 import type { Field, Frame, Layer } from './field/field';
 import { baseFields } from './field/shaders';
 import { clamp, easeOut, mix, smooth, still } from './motion';
-import { between, cssOf, palettes, type FieldId } from './palettes';
+import { between, cssOf, oklab, palettes, type FieldId } from './palettes';
 
 interface Section { node: HTMLElement; id: FieldId }
 
@@ -12,6 +12,7 @@ interface Trip {
 }
 
 const MAX_CALM = 18;
+const inks = new Float32Array(['#14523f', '#3f7a55', '#a3bf8c', '#fff8ee'].flatMap((h) => oklab(h)));
 
 /** Reads the page every frame and tells the field what to show, and where. */
 export class Stage {
@@ -175,8 +176,18 @@ export class Stage {
       reveal: still ? 1 : easeOut((now - (this.born || now)) / this.entrance),
       // On a phone the light drifts back and forth through its best shapes, so it is never too big or too small.
       time: innerWidth <= 760 ? 27.5 - 7.5 * Math.cos((this.time - 3.2) / 7.5) : this.time,
+      art: this.artwork(vh),
+      inks,
       calm: this.calmAreas(vh),
     };
+  }
+
+  private readonly finale = document.querySelector('.finale');
+  /** The ribs stand on the bottom edge of the last screen, behind the last words. */
+  private artwork(vh: number): [number, number, number] {
+    const foot = this.finale?.getBoundingClientRect().bottom ?? 0;
+    const tall = Math.min(270, Math.max(170, vh * 0.27));
+    return [foot, tall, this.finale && foot - tall < vh ? 1 : 0];
   }
 
   private calmAreas(vh: number): [number, number, number, number, number][] {

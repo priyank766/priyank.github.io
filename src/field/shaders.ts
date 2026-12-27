@@ -97,6 +97,9 @@ uniform float uSoft;
 uniform float uMixC;
 uniform float uQuiet;
 uniform float uReveal;
+// The still ribs of light on the last screen: where they stand and how tall they are in CSS pixels, and how much shows.
+uniform vec3 uArt;
+uniform vec3 uInks[4];
 uniform int uCalmCount;
 uniform vec4 uCalm[${MAX_CALM}];
 uniform float uCalmLevel[${MAX_CALM}];
@@ -132,6 +135,28 @@ vec3 paint(vec3 f, vec3 k[5], float calm) {
   c.x += f.y * 0.22 * (1.0 - calm);
   return c;
 }
+// Still light rising from the bottom edge. Its height swells evenly, so neither side weighs more.
+float rise(float s, float up, float turns) {
+  float top = 0.80 + 0.17 * cos((s - 0.5) * 6.28318 * turns);
+  float v = clamp(1.0 - up / top, 0.0, 1.0);
+  // Deep tones all the way behind the words. The bright ones stay on the bottom edge, below them.
+  return 0.5 * smoothstep(0.0, 0.85, v) + 0.5 * smoothstep(34.0, 2.0, up * uArt.y);
+}
+vec3 inks(float v, vec3 ground) {
+  float r = clamp(v, 0.0, 1.0) * 4.0;
+  vec3 c = mix(ground, uInks[0], min(r, 1.0));
+  c = mix(c, uInks[1], clamp(r - 1.0, 0.0, 1.0));
+  c = mix(c, uInks[2], clamp(r - 2.0, 0.0, 1.0));
+  return mix(c, uInks[3], clamp(r - 3.0, 0.0, 1.0));
+}
+/** How bright the ribs are here. Every rib bends the light behind it. */
+float ribs(vec2 at, float w) {
+  bool wide = w > 760.0;
+  float rib = w / (wide ? 36.0 : 12.0);
+  float n = floor(at.x / rib), u = at.x / rib - n - 0.5;
+  float v = rise((n + 0.5 - u * 3.0) * rib / w, at.y / uArt.y + 0.55 * u * u + 0.16 * u, wide ? 2.0 : 1.0);
+  return v * (1.0 - 0.5 * smoothstep(0.30, 0.5, u)) + 0.10 * v * smoothstep(-0.36, -0.5, u);
+}
 void main() {
   vec2 px = gl_FragCoord.xy / uDpr;
   vec2 size = uRes / uDpr;
@@ -165,12 +190,19 @@ void main() {
     f = mix(f, texture(uFieldC, uv).xyz, smoothstep(at - 0.3, at + 0.3, uMixC * 1.6 - 0.3));
   }
 
+  // Around the ribs only the calm green is left.
+  if (uArt.z > 0.0) f = mix(f, vec3(0.1, 0.0, 0.0), uArt.z * (1.0 - uMixC) * smoothstep(uArt.x - uArt.y * 2.2, uArt.x - uArt.y, y));
+
   vec3 k[5];
   float down = clamp(y / size.y + bend / size.y * 0.5 + (r1 - 0.5) * 0.06, 0.0, 1.0);
   float row = down * 3.0;
   int r0 = min(int(row), 2);
   for (int i = 0; i < 5; i++) k[i] = mix(uGrades[r0 * 5 + i], uGrades[r0 * 5 + 5 + i], row - float(r0));
   vec3 c = paint(f, k, calm);
+  if (uArt.z > 0.0) {
+    vec2 at = vec2(px.x, uArt.x - y);
+    if (at.y >= 0.0 && at.y <= uArt.y) c = mix(c, inks(ribs(at, size.x), c), uArt.z * (1.0 - uMixC));
+  }
 
   c.x += (hash(gl_FragCoord.xy + floor(uTime * 12.0) * 17.0) - 0.5) * 0.034;
   c.x *= mix(0.55, 1.0, uReveal);
