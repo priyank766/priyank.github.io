@@ -157,6 +157,13 @@ html:is(:not(.js), .plain-colors) :is(.opening, .work, .chapter, .finale) {
 .form-note { min-height: 1.5em; margin-top: 9px; font-size: 15px; }
 .email { display: flex; align-items: center; gap: 6px; }
 .email a { font-size: clamp(22px, 1.9vw, 32px); line-height: 1.2; letter-spacing: -.03em; font-weight: 520; text-decoration-thickness: .05em; text-underline-offset: .16em; }
+/* Words on the ribs of light are pure white, with a little green behind the last row. */
+.lit :is(.contact, .foot) { color: #fff; }
+.lit .idea { color: #fff; }
+.lit #message::placeholder { opacity: .92; }
+.lit .foot { text-shadow: 0 0 3px rgb(8 52 38 / .9), 0 0 9px rgb(8 52 38 / .8), 0 0 18px rgb(8 52 38 / .6); }
+.lit .copy { opacity: 1; }
+.lit .copy svg { filter: drop-shadow(0 0 2px rgb(8 52 38 / .9)) drop-shadow(0 0 5px rgb(8 52 38 / .7)); }
 .copy { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; background: none; border: 0; color: inherit; cursor: pointer; opacity: .78; transition: opacity .2s; }
 .copy:is(:hover, :focus-visible, .done) { opacity: 1; }
 .copy svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }

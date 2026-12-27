@@ -183,10 +183,13 @@ export class Stage {
   }
 
   private readonly finale = document.querySelector('.finale');
+  private readonly write = document.querySelector('.write');
   /** The ribs stand on the bottom edge of the last screen, behind the last words. */
   private artwork(vh: number): [number, number, number] {
     const foot = this.finale?.getBoundingClientRect().bottom ?? 0;
-    const tall = Math.min(270, Math.max(170, vh * 0.27));
+    // They reach just past the suggested line above the message box.
+    const line = this.write?.getBoundingClientRect();
+    const tall = line?.height ? foot - line.top + 34 : Math.min(270, Math.max(170, vh * 0.27));
     return [foot, tall, this.finale && foot - tall < vh ? 1 : 0];
   }
 

@@ -137,10 +137,10 @@ vec3 paint(vec3 f, vec3 k[5], float calm) {
 }
 // Still light rising from the bottom edge. Its height swells evenly, so neither side weighs more.
 float rise(float s, float up, float turns) {
-  float top = 0.80 + 0.17 * cos((s - 0.5) * 6.28318 * turns);
+  float top = 0.95 + 0.05 * cos((s - 0.5) * 6.28318 * turns);
   float v = clamp(1.0 - up / top, 0.0, 1.0);
-  // Deep tones all the way behind the words. The bright ones stay on the bottom edge, below them.
-  return 0.5 * smoothstep(0.0, 0.85, v) + 0.5 * smoothstep(34.0, 2.0, up * uArt.y);
+  // Green all the way behind the words. The bright tones stand on the bottom edge, so the last row can be white.
+  return 0.5 * smoothstep(0.0, 0.62, v) + 0.5 * smoothstep(128.0, 2.0, up * uArt.y);
 }
 vec3 inks(float v, vec3 ground) {
   float r = clamp(v, 0.0, 1.0) * 4.0;
